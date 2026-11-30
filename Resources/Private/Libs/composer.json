@@ -1,0 +1,34 @@
+{
+    "name": "konradmichalik/typo3-outbound-libs",
+    "description": "Vendor libraries bundled into the extension for classic mode, maintained by hand, see AGENTS.md.",
+    "require": {
+        "cuyz/valinor": "^2.7",
+        "konradmichalik/php-outbound": "^0.2"
+    },
+    "provide": {
+        "psr/container": "*",
+        "psr/log": "*",
+        "symfony/console": "*",
+        "symfony/dependency-injection": "*",
+        "symfony/deprecation-contracts": "*",
+        "symfony/http-foundation": "7.99.0",
+        "symfony/mime": "*",
+        "symfony/options-resolver": "*",
+        "symfony/polyfill-ctype": "*",
+        "symfony/polyfill-deepclone": "*",
+        "symfony/polyfill-intl-grapheme": "*",
+        "symfony/polyfill-intl-idn": "*",
+        "symfony/polyfill-intl-normalizer": "*",
+        "symfony/polyfill-mbstring": "*",
+        "symfony/polyfill-php83": "*",
+        "symfony/rate-limiter": "*",
+        "symfony/service-contracts": "*",
+        "symfony/string": "*",
+        "symfony/var-exporter": "*",
+        "symfony/yaml": "*"
+    },
+    "config": {
+        "allow-plugins": false,
+        "lock": false
+    }
+}
