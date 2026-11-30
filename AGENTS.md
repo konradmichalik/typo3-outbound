@@ -29,7 +29,7 @@ TYPO3 extension `typo3_outbound` (`konradmichalik/typo3-outbound`): the TYPO3 in
 - `Tests/Acceptance/Fixtures/`: DDEV install fixtures (site config with the Petstore site set)
 
 Gotchas:
-- The core is bundled into the TER artefact by `typo3-vendor-bundler` (`autoload.enabled: true`) and must be checked after changing its requirements
+- The core is bundled into the TER artefact by `typo3-vendor-bundler` (`autoload.enabled: true`). `Resources/Private/Libs/composer.json` is maintained by hand until [typo3-vendor-bundler#130](https://github.com/eliashaeussler/typo3-vendor-bundler/pull/130) is released, then delete it. `symfony/http-foundation` is `7.99.0` there instead of `*`, because `*` matches the `<6.4` conflict of `symfony/http-client`. After changing requirements, sync its `require` with the root `composer.json` (and its `provide` when the supported TYPO3 versions change), run `composer bundle -v`, then remove `Resources/Private/Libs/vendor` and restore the `composer.json` the command rewrote
 - `Services.php` loads before `Services.yaml`; definitions in `Services.yaml` for a core class replace the ones from the resource scan
 
 ## Development commands
