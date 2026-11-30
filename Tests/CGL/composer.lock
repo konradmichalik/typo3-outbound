@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "1946e642fda1461b671029a6b31aa46c",
+    "content-hash": "d18240d7b13988c3ef5c39b636a7a564",
     "packages": [],
     "packages-dev": [
         {
@@ -1796,16 +1796,16 @@
         },
         {
             "name": "konradmichalik/phpstan-typo3-dead-code",
-            "version": "0.2.0",
+            "version": "0.3.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/konradmichalik/phpstan-typo3-dead-code.git",
-                "reference": "cd899a150e1f99fd823845d158e400cfb2b5511f"
+                "reference": "98e1952a212aed90f18fe722bc5d4759236146d0"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/konradmichalik/phpstan-typo3-dead-code/zipball/cd899a150e1f99fd823845d158e400cfb2b5511f",
-                "reference": "cd899a150e1f99fd823845d158e400cfb2b5511f",
+                "url": "https://api.github.com/repos/konradmichalik/phpstan-typo3-dead-code/zipball/98e1952a212aed90f18fe722bc5d4759236146d0",
+                "reference": "98e1952a212aed90f18fe722bc5d4759236146d0",
                 "shasum": ""
             },
             "require": {
@@ -1860,9 +1860,9 @@
             ],
             "support": {
                 "issues": "https://github.com/konradmichalik/phpstan-typo3-dead-code/issues",
-                "source": "https://github.com/konradmichalik/phpstan-typo3-dead-code/tree/0.2.0"
+                "source": "https://github.com/konradmichalik/phpstan-typo3-dead-code/tree/0.3.1"
             },
-            "time": "2026-11-25T10:28:52+00:00"
+            "time": "2026-11-30T10:04:45+00:00"
         },
         {
             "name": "konradmichalik/phpstan-typo3-preset",
