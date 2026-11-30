@@ -20,6 +20,7 @@ TYPO3 extension `typo3_outbound` (`konradmichalik/typo3-outbound`): the TYPO3 in
   - `Context/`: `RequestContext` (call context and scope runner), `Typo3ExecutionContext`
   - `Proxy/`: `PhpCacheProxyStore`
   - `Mapping/`: `ValinorCacheFactory`
+  - `Transport/`: `SymfonyTransportFactory` (proxy from `TYPO3_CONF_VARS['HTTP']['proxy']`)
   - `Configuration/`: `Configuration` (cache registration), `SettingsFactory` (extension configuration)
   - `Middleware/RequestContextMiddleware`: hands the current request to `RequestContext`
 - `Configuration/Services.php`: registers the core services (its location comes from the autoloader, because it differs between Composer and the vendor bundle of classic mode) and the compiler pass; loaded before `Services.yaml`, whose explicit definitions override
