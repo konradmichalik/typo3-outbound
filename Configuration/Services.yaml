@@ -7,7 +7,7 @@ services:
   KonradMichalik\Typo3Outbound\:
     resource: '../Classes/*'
     exclude:
-      - '../Classes/{Configuration/Configuration,Mapping/ValinorCacheFactory}.php'
+      - '../Classes/{Configuration/Configuration,Mapping/ValinorCacheFactory,Transport/SymfonyTransportFactory}.php'
 
   # Arguments are injected at container compile time by OutboundCompilerPass.
   KonradMichalik\Outbound\Metadata\Registry:
@@ -34,7 +34,7 @@ services:
   KonradMichalik\Outbound\Cache\CacheLock: '@KonradMichalik\Typo3Outbound\Cache\LockFactoryCacheLock'
 
   KonradMichalik\Outbound\Transport\SymfonyTransport:
-    factory: ['KonradMichalik\Outbound\Transport\SymfonyTransport', 'create']
+    factory: ['KonradMichalik\Typo3Outbound\Transport\SymfonyTransportFactory', 'create']
   KonradMichalik\Outbound\Transport\Transport: '@KonradMichalik\Outbound\Transport\SymfonyTransport'
 
   KonradMichalik\Outbound\Runtime\Settings:
