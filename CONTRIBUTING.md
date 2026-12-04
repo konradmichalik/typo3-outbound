@@ -29,6 +29,7 @@ ddev composer cgl lint
 # Specific linters
 ddev composer cgl lint:composer
 ddev composer cgl lint:editorconfig
+ddev composer cgl lint:language
 ddev composer cgl lint:php
 
 # Fix all CGL issues
@@ -49,22 +50,29 @@ ddev composer cgl sca
 # Specific static code analyzers
 ddev composer cgl sca:php
 
-# Rector (dry run) and dependency analysis
+# Composer dependency analysis
+ddev composer cgl analyze
+```
+
+## Run migrations
+
+```bash
+# Rector, dry run first
 ddev composer cgl migration:rector -- --dry-run
-ddev composer cgl analyze:dependencies
+ddev composer cgl migration
 ```
 
 ## Run tests
 
 ```bash
 # Unit tests
-ddev composer test
+ddev composer test:unit
 
-# Unit tests with code coverage
+# Functional tests (SQLite by default)
+ddev composer test:functional
+
+# Full suite with code coverage (pcov)
 ddev composer test:coverage
-
-# Functional tests (need a database, SQLite is enough)
-ddev exec env typo3DatabaseDriver=pdo_sqlite composer test:functional
 ```
 
 ## TYPO3 Setup
@@ -116,7 +124,7 @@ The report shows the median and p95 of `timing.total_ms` and the median query co
 # All steps
 Build/verify.sh
 
-# Without the steps calling petstore3.swagger.io: live tests, outbound:health and the Petstore plugin
+# Without the call to petstore3.swagger.io (outbound:health)
 Build/verify.sh --no-live
 ```
 

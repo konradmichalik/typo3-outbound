@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "215e24695a02ede71aa8112b2636a177",
+    "content-hash": "30f8f1aef81c5f9e92a77b2ee02b98a5",
     "packages": [
         {
             "name": "bacon/bacon-qr-code",
@@ -6307,16 +6307,16 @@
         },
         {
             "name": "konradmichalik/ttt",
-            "version": "0.8.0",
+            "version": "0.9.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/konradmichalik/ttt.git",
-                "reference": "fa8bded0ffffdb3159d91c87455d82881d45c33e"
+                "reference": "66ced8610e8017134b01e713bbc43a3f32bf7d6e"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/konradmichalik/ttt/zipball/fa8bded0ffffdb3159d91c87455d82881d45c33e",
-                "reference": "fa8bded0ffffdb3159d91c87455d82881d45c33e",
+                "url": "https://api.github.com/repos/konradmichalik/ttt/zipball/66ced8610e8017134b01e713bbc43a3f32bf7d6e",
+                "reference": "66ced8610e8017134b01e713bbc43a3f32bf7d6e",
                 "shasum": ""
             },
             "require": {
@@ -6324,7 +6324,7 @@
                 "phpunit/phpunit": "^10.5 || ^11.0 || ^12.0 || ^13.0"
             },
             "conflict": {
-                "typo3/cms-core": "<13.4 || >=15.0"
+                "typo3/cms-core": "<12.4 || >=15.0"
             },
             "require-dev": {
                 "armin/editorconfig-cli": "^2.0",
@@ -6336,15 +6336,15 @@
                 "phpstan/phpstan": "^2.0",
                 "phpstan/phpstan-phpunit": "^2.0",
                 "rector/rector": "^2.2",
-                "typo3/cms-core": "^13.4 || ^14.0",
-                "typo3/cms-frontend": "^13.4 || ^14.0"
+                "typo3/cms-core": "^12.4 || ^13.4 || ^14.0",
+                "typo3/cms-frontend": "^12.4 || ^13.4 || ^14.0"
             },
             "suggest": {
                 "ext-gd": "Required for ImageFixtures",
                 "fakerphp/faker": "Required for the record factories (RecordFactory, #[WithRecords]) (^1.24)",
                 "phpstan/extension-installer": "Activates the PHPStan rule that points direct global state changes in tests to ttt attributes (^1.4)",
-                "typo3/cms-core": "Required for TYPO3-specific attributes like InApplicationContext and WithEnvironment (^13.4 || ^14.0)",
-                "typo3/cms-frontend": "Required for WithFrontendUser (^13.4 || ^14.0)"
+                "typo3/cms-core": "Required for TYPO3-specific attributes like InApplicationContext and WithEnvironment (^12.4 || ^13.4 || ^14.0)",
+                "typo3/cms-frontend": "Required for WithFrontendUser (^12.4 || ^13.4 || ^14.0)"
             },
             "type": "library",
             "extra": {
@@ -6383,9 +6383,10 @@
             ],
             "support": {
                 "issues": "https://github.com/konradmichalik/ttt/issues",
-                "source": "https://github.com/konradmichalik/ttt/tree/0.8.0"
+                "source": "https://github.com/konradmichalik/ttt/tree/0.9.0"
             },
-            "time": "2026-11-25T10:59:29+00:00"
+            "time": "2026-11-30T14:41:43+00:00",
+            "published-time": "2026-11-30T14:46:38+00:00"
         },
         {
             "name": "myclabs/deep-copy",
@@ -7527,6 +7528,69 @@
                 }
             ],
             "time": "2024-07-03T05:09:35+00:00"
+        },
+        {
+            "name": "phpunit/phpcov",
+            "version": "10.0.1",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/sebastianbergmann/phpcov.git",
+                "reference": "a6029f35b6aa4934f3acfe520e60aa7a0285e845"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/sebastianbergmann/phpcov/zipball/a6029f35b6aa4934f3acfe520e60aa7a0285e845",
+                "reference": "a6029f35b6aa4934f3acfe520e60aa7a0285e845",
+                "shasum": ""
+            },
+            "require": {
+                "php": ">=8.2",
+                "phpunit/php-code-coverage": "^11.0.8",
+                "phpunit/php-file-iterator": "^5.1",
+                "phpunit/phpunit": "^11.5.1",
+                "sebastian/cli-parser": "^3.0.2",
+                "sebastian/diff": "^6.0.2",
+                "sebastian/version": "^5.0.2"
+            },
+            "bin": [
+                "phpcov"
+            ],
+            "type": "library",
+            "extra": {
+                "branch-alias": {
+                    "dev-main": "10.0-dev"
+                }
+            },
+            "autoload": {
+                "classmap": [
+                    "src/"
+                ]
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "BSD-3-Clause"
+            ],
+            "authors": [
+                {
+                    "name": "Sebastian Bergmann",
+                    "email": "sebastian@phpunit.de",
+                    "role": "lead"
+                }
+            ],
+            "description": "CLI frontend for php-code-coverage",
+            "homepage": "https://github.com/sebastianbergmann/phpcov",
+            "support": {
+                "issues": "https://github.com/sebastianbergmann/phpcov/issues",
+                "source": "https://github.com/sebastianbergmann/phpcov/tree/10.0.1"
+            },
+            "funding": [
+                {
+                    "url": "https://github.com/sebastianbergmann",
+                    "type": "github"
+                }
+            ],
+            "time": "2024-12-20T09:43:28+00:00",
+            "published-time": "2024-12-20T09:45:42+00:00"
         },
         {
             "name": "phpunit/phpunit",
@@ -10048,6 +10112,74 @@
             "time": "2026-11-17T10:54:13+00:00"
         },
         {
+            "name": "typo3/cms-lowlevel",
+            "version": "v14.3.12",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/TYPO3-CMS/lowlevel.git",
+                "reference": "1f236bfb2fe5f76b15ef4158d650ea5955d2736b"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/TYPO3-CMS/lowlevel/zipball/1f236bfb2fe5f76b15ef4158d650ea5955d2736b",
+                "reference": "1f236bfb2fe5f76b15ef4158d650ea5955d2736b",
+                "shasum": ""
+            },
+            "require": {
+                "typo3/cms-core": "14.3.12"
+            },
+            "conflict": {
+                "typo3/cms": "*"
+            },
+            "type": "typo3-cms-framework",
+            "extra": {
+                "typo3/cms": {
+                    "Package": {
+                        "partOfFactoryDefault": true
+                    },
+                    "extension-key": "lowlevel"
+                },
+                "branch-alias": {
+                    "dev-main": "14.3.x-dev"
+                }
+            },
+            "autoload": {
+                "psr-4": {
+                    "TYPO3\\CMS\\Lowlevel\\": "Classes/"
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "GPL-2.0-or-later"
+            ],
+            "authors": [
+                {
+                    "name": "TYPO3 Core Team",
+                    "email": "typo3cms@typo3.org",
+                    "role": "Developer"
+                }
+            ],
+            "description": "TYPO3 CMS Lowlevel - Technical analysis of the system. This includes raw database search, checking relations, counting pages and records etc.",
+            "homepage": "https://typo3.community/",
+            "support": {
+                "chat": "https://typo3.community/meet/slack/",
+                "docs": "https://docs.typo3.org/",
+                "forum": "https://talk.typo3.org/",
+                "issues": "https://forge.typo3.org/issues/",
+                "rss": "https://news.typo3.com/rss/",
+                "security": "https://typo3.org/security/",
+                "source": "https://github.com/TYPO3/typo3/"
+            },
+            "funding": [
+                {
+                    "url": "https://typo3.org/membership",
+                    "type": "membership"
+                }
+            ],
+            "time": "2026-11-17T10:54:13+00:00",
+            "published-time": "2026-11-17T10:59:15+00:00"
+        },
+        {
             "name": "typo3/cms-reactions",
             "version": "v14.3.12",
             "source": {
@@ -10671,7 +10803,8 @@
                 "issues": "https://github.com/TYPO3/testing-framework/issues",
                 "source": "https://github.com/TYPO3/testing-framework/tree/9.7.0"
             },
-            "time": "2026-09-16T16:46:54+00:00"
+            "time": "2026-09-16T16:46:54+00:00",
+            "published-time": "2026-09-16T16:50:25+00:00"
         },
         {
             "name": "webmozart/assert",
@@ -10752,5 +10885,5 @@
     "platform-overrides": {
         "php": "8.2"
     },
-    "plugin-api-version": "2.9.0"
+    "plugin-api-version": "2.11.0"
 }

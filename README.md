@@ -5,10 +5,10 @@
 # TYPO3 extension `typo3_outbound`
 
 [![Latest Stable Version](https://typo3-badges.dev/badge/typo3_outbound/version/shields.svg)](https://extensions.typo3.org/extension/typo3_outbound)
-![TYPO3](https://img.shields.io/badge/TYPO3-13.4%20%7C%2014.3-orange.svg)
+[![Supported TYPO3 versions](https://typo3-badges.dev/badge/typo3_outbound/typo3/shields.svg)](https://extensions.typo3.org/extension/typo3_outbound)
 [![Supported PHP Versions](https://img.shields.io/packagist/dependency-v/konradmichalik/typo3-outbound/php?logo=php)](https://packagist.org/packages/konradmichalik/typo3-outbound)
-[![CGL](https://img.shields.io/github/actions/workflow/status/konradmichalik/typo3-outbound/cgl.yml?label=cgl&logo=github)](https://github.com/konradmichalik/typo3-outbound/actions/workflows/cgl.yml)
 [![Coverage](https://coveralls.io/repos/github/konradmichalik/typo3-outbound/badge.svg?branch=main)](https://coveralls.io/github/konradmichalik/typo3-outbound)
+[![CGL](https://img.shields.io/github/actions/workflow/status/konradmichalik/typo3-outbound/cgl.yml?label=cgl&logo=github)](https://github.com/konradmichalik/typo3-outbound/actions/workflows/cgl.yml)
 [![Tests](https://img.shields.io/github/actions/workflow/status/konradmichalik/typo3-outbound/tests.yml?label=tests&logo=github)](https://github.com/konradmichalik/typo3-outbound/actions/workflows/tests.yml)
 [![License](https://poser.pugx.org/konradmichalik/typo3-outbound/license)](LICENSE.md)
 
@@ -16,10 +16,9 @@
 
 This extension builds on the framework-agnostic core [`konradmichalik/php-outbound`](https://github.com/konradmichalik/php-outbound) and lets you describe **external APIs as PHP interfaces with attributes** and generates the implementation. Your code calls methods and receives typed objects, without HTTP code of its own.
 
-> [!NOTE]
-> The goal is to replace the hand-written service wrapper per API: you declare what an API offers, and timeouts, retries, caching and security come as safe defaults.
->
-> *Outbound* as in outgoing requests: your site calls the API.
+The goal is to replace the hand-written service wrapper per API: you declare what an API offers, and timeouts, retries, caching and security come as safe defaults.
+
+*Outbound* as in outgoing requests: your site calls the API.
 
 > [!WARNING]
 > This extension is at an early stage. Attributes and APIs may still change before 1.0, so try it in a pilot before relying on it in production.
@@ -38,21 +37,20 @@ This extension builds on the framework-agnostic core [`konradmichalik/php-outbou
 
 ### Requirements
 
-* TYPO3 >= 13.4
-* PHP 8.2+
+* TYPO3 13.4 LTS or 14.x
+* PHP 8.2, 8.3, 8.4, or 8.5
 
 ### Composer
 
 [![Packagist](https://img.shields.io/packagist/v/konradmichalik/typo3-outbound?label=version&logo=packagist)](https://packagist.org/packages/konradmichalik/typo3-outbound)
 [![Packagist Downloads](https://img.shields.io/packagist/dt/konradmichalik/typo3-outbound?color=brightgreen)](https://packagist.org/packages/konradmichalik/typo3-outbound)
 
-``` bash
+```bash
 composer require konradmichalik/typo3-outbound
 ```
 
 ### TER
 
-[![TER version](https://typo3-badges.dev/badge/typo3_outbound/version/shields.svg)](https://extensions.typo3.org/extension/typo3_outbound)
 [![TER downloads](https://typo3-badges.dev/badge/typo3_outbound/downloads/shields.svg)](https://extensions.typo3.org/extension/typo3_outbound)
 
 Download the zip file from [TYPO3 extension repository (TER)](https://extensions.typo3.org/extension/typo3_outbound).

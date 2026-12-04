@@ -1,12 +1,13 @@
 name: Security
 on:
   push:
-    branches:
-      - '**'
+    branches: [main, 'renovate/**']
   pull_request: ~
+
+permissions: {}
 
 jobs:
   security:
-    uses: konradmichalik/reusable-github-actions/.github/workflows/security.yml@b207c7a6eb8db6c385156a57cdacaaa1c7d3cd0b # 0.2.0
+    uses: konradmichalik/reusable-github-actions/.github/workflows/security.yml@4fc276155ef99a45885311ff9fb0971cf3ae72ab # 1.1.1
     permissions:
       contents: read

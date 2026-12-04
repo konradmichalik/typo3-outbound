@@ -1,0 +1,21 @@
+# Changes here will be overwritten by Copier; NEVER EDIT MANUALLY
+_commit: 0.2.0
+_src_path: https://github.com/konradmichalik/typo3-extension-template.git
+author_email: hej@konradmichalik.dev
+author_name: Konrad Michalik
+category: services
+composer_name: konradmichalik/typo3-outbound
+copyright_year: 2026
+description: 'Declarative API clients: describe external APIs as PHP interfaces with
+    attributes, with retries, caching, rate limits and safe defaults.'
+extension_key: typo3_outbound
+functional_tests: true
+icon_file: Extension.png
+php_min: '8.2'
+php_namespace: KonradMichalik\Typo3Outbound
+repository_name: typo3-outbound
+ter_publish: true
+title: Outbound
+typo3_constraint: ^13.4 || ^14.0
+typoscript: false
+vendor: konradmichalik
