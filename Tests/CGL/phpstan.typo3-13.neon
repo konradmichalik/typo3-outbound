@@ -1,0 +1,14 @@
+includes:
+	- phpstan.neon
+
+parameters:
+	ignoreErrors:
+		# TYPO3 13 still has an untyped $context as first constructor argument of the cache backends, documented
+		# as string. The tests pass the TYPO3 14 options array, which TYPO3 13 accepts at runtime.
+		-
+			identifier: argument.type
+			message: '#^Parameter \#1 \$context of class TYPO3\\CMS\\Core\\Cache\\Backend\\TransientMemoryBackend constructor expects string, array given\.$#'
+			paths:
+				- ../Unit/CacheResponseCacheTest.php
+				- ../Unit/CacheStateStoreTest.php
+				- ../Unit/RateLimiterStorageTest.php

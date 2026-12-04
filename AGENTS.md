@@ -8,8 +8,7 @@ TYPO3 extension `typo3_outbound` (`konradmichalik/typo3-outbound`): the TYPO3 in
 
 - Extension key: `typo3_outbound`
 - Namespace: `KonradMichalik\Typo3Outbound\`
-- PHP: `~8.2.0 || ~8.3.0 || ~8.4.0 || ~8.5.0`
-- TYPO3: `^13.4 || ^14.0`
+- Supported PHP and TYPO3 versions: `require` in `composer.json`. PHP 8.6 is not released for this extension yet, the CI matrix stops at 8.5
 - Core dependency: `konradmichalik/php-outbound` with a caret on `0.x`, so every core minor is an explicit opt-in. A change that touches both packages needs a core release first
 
 ## Structure
@@ -42,22 +41,36 @@ ddev install all              # TYPO3 13 and 14 under .Build/<version>
 ddev 14 typo3 outbound:debug  # TYPO3 CLI in one instance
 ```
 
-Quality tools live in `Tests/CGL/`, invoked via `composer cgl` (lint, fix, sca, migration). PHPStan runs on level max; `Tests/CGL/phpstan-baseline.neon` holds the cognitive complexity findings of `Configuration.php`. `composer cgl sca` also runs the dead code detector with the TYPO3 entry points of `konradmichalik/phpstan-typo3-dead-code`; it needs `--autoload-file=../../vendor/autoload.php`, which the script already passes.
+Quality tools live in `Tests/CGL/`, invoked via `ddev composer cgl` (lint including language files and EditorConfig for the whole repository, fix, sca, analyze, migration). Exceptions go below the marked line in `Tests/CGL/phpstan.neon` with a comment, the baseline is a last resort. PHPStan runs on level max; `Tests/CGL/phpstan-baseline.neon` holds the cognitive complexity findings of `Configuration.php`, plus direct `$GLOBALS` assignments in `ConfigurationTest` and `PageCacheTagReporterTest` and one redundant `assertInstanceOf` in `SymfonyTransportFactoryTest`, which are follow-up work. `composer cgl sca` also runs the dead code detector with the TYPO3 entry points of `konradmichalik/phpstan-typo3-dead-code`; it needs `--autoload-file=../../vendor/autoload.php`, which the script already passes.
 
 ## Testing
 
 ```bash
-composer test             # unit tests of the adapters
-composer test:functional  # functional tests, need a database
-Build/verify.sh           # all checks needing DDEV, a database or network, with summary
+ddev composer test             # unit and functional tests
+ddev composer test:functional  # functional tests only, SQLite unless typo3DatabaseDriver is set
+ddev composer test:coverage    # merged coverage (pcov)
+Build/verify.sh                # all checks needing DDEV, a database or network, with summary
 ```
 
-- Exception codes of the `1794700xxx` range are shared with the core; `ExceptionCodeUniquenessTest` checks the extension and the installed core together
+- Exception codes of the `1794700xxx` range are shared with the core; `ExceptionCodeUniquenessTest` checks the extension and the installed core together. Exceptions thrown only inside tests use a code outside that range, such as a timestamp, so they never collide with the core
+- Both `phpunit*.xml` fail on warnings and risky tests. Functional tests use SQLite unless `typo3DatabaseDriver` is set in the environment
 - Global state in tests (`$GLOBALS`, `Environment`, env vars) is set with the attributes of [`konradmichalik/ttt`](https://github.com/konradmichalik/ttt) (`#[WithGlobal]`, `#[WithEnvironment]`, ...), registered in both `phpunit*.xml`, instead of `setUp()`/`tearDown()` or separate processes
 - `declare(strict_types=1)` everywhere, `final readonly` where sensible
+
+CI runs the reusable `tests-typo3` workflow on the PHP and TYPO3 versions in `.github/workflows/tests.yml`, with highest and lowest dependencies, plus CGL (PHPStan against the locked TYPO3 14.3 and, with `Tests/CGL/phpstan.typo3-13.neon`, against 13.4), a security workflow and OpenSSF Scorecard.
+
+## Code style and static analysis
+
+- PHP CS Fixer with `konradmichalik/php-cs-fixer-preset` (`Tests/CGL/.php-cs-fixer.php`). It generates the license header, run `ddev composer cgl fix:php`
+- PHPStan level max with `konradmichalik/phpstan-typo3-preset` (`Tests/CGL/phpstan.neon`). Exceptions go below the marked line with a comment, the baseline is a last resort
+- Dead code detection runs inside `sca`. Usages in tests do not count. Public API that nothing in the repository calls needs `@api`
+- The ttt rule `ttt.directGlobalState` flags direct changes of `$GLOBALS`, `putenv()` and singletons in tests
+- Read the current time from the injected `Context`. `time()`, `date()` without a timestamp and `new DateTimeImmutable()` without an argument are disallowed in `Classes/`
+- Exception codes are checked by `konradmichalik/phpstan-exception-codes`: every `throw` needs a code between `1000000000` and `2147483647`, and a code is thrown in one place only
+- `Tests/CGL/` has its own `composer.lock`, updated by Renovate, so tool releases only reach CI through a Renovate PR
 
 ## Git workflow
 
 - Commit format: `<type>: <description>` with type one of feat, fix, refactor, docs, test, chore, perf, ci
-- The type is mandatory on commits and on PR titles. `.github/workflows/pr-labels.yml` turns it into a label and `.github/release.yml` sorts the generated release notes by it: `feat` and `perf` are Improved, `fix` is Fixed, `docs` is Documentation, `chore(deps)` is Dependencies, the rest is Changed. The scope `security` (`fix(security):`) marks a security fix, a `!` (`feat!:`) a breaking change
+- The type is mandatory on commits and on PR titles. `.github/workflows/pr-labels.yml` turns it into a label and `.github/release.yml` sorts the generated release notes by it: `feat` and `perf` are Improved, `fix` is Fixed, `docs` is Documentation, `chore(deps)` is Dependencies, `refactor`, `test`, `ci` and `chore` are Changed. Other types end up in Other changes. The scope `security` (`fix(security):`) marks a security fix, a `!` (`feat!:`) a breaking change
 - No co-author trailers

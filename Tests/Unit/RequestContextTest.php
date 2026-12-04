@@ -113,7 +113,7 @@ final class RequestContextTest extends TestCase
 
         try {
             $context->withSite('store', static function (): void {
-                throw new LogicException('boom', 5576821090);
+                throw new LogicException('boom', 1764940000);
             });
         } finally {
             self::assertNull($context->scope());

@@ -67,7 +67,7 @@ final class RequestContextMiddlewareTest extends TestCase
     public function thePreviousRequestIsRestoredWhenTheHandlerThrows(): void
     {
         $context = $this->context();
-        $handler = $this->handler(static fn (): never => throw new LogicException('boom', 4078844484));
+        $handler = $this->handler(static fn (): never => throw new LogicException('boom', 1764940001));
 
         try {
             (new RequestContextMiddleware($context))->process(new ServerRequest('https://localhost/'), $handler);

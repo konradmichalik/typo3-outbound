@@ -4,10 +4,14 @@ on:
     branches: [main, 'renovate/**']
   pull_request: ~
 
+permissions: {}
+
 jobs:
   cgl:
-    uses: konradmichalik/reusable-github-actions/.github/workflows/cgl-test.yml@b207c7a6eb8db6c385156a57cdacaaa1c7d3cd0b # 0.2.0
+    uses: konradmichalik/reusable-github-actions/.github/workflows/cgl-test.yml@4fc276155ef99a45885311ff9fb0971cf3ae72ab # 1.1.1
+    permissions:
+      contents: read
     with:
-      # composer-unused 0.9.9 requires PHP 8.3
-      php-version: '8.3'
-      sca-typo3-version: "14.3"
+      extra-lint-scripts: '["lint:language"]'
+      sca-typo3-version: '13.4'
+      sca-typo3-script: 'sca:php:typo3-13'

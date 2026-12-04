@@ -61,13 +61,13 @@ echo
 
 step "ddev start" ddev start
 step "composer install" ddev composer install
-step "unit tests" ddev composer test
+step "unit tests" ddev composer test:unit
 step "cgl install" ddev composer cgl install
 step "cgl lint" ddev composer cgl lint
 step "cgl sca (PHPStan level max)" ddev composer cgl sca
 step "cgl migration (Rector, dry run)" ddev composer cgl migration -- --dry-run
 step "cgl dependencies" ddev composer cgl analyze:dependencies
-step "functional tests (SQLite)" ddev exec env typo3DatabaseDriver=pdo_sqlite composer test:functional
+step "functional tests (SQLite)" ddev composer test:functional
 step "install TYPO3 13 and 14" ddev install all
 for version in 13 14; do
     step "TYPO3 $version: outbound:debug" ddev "$version" typo3 outbound:debug
