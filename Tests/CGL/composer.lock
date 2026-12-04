@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "dec6fedbd50123a674f626276e7662f0",
+    "content-hash": "ab0888cd4b03eadb0ee455e9b403f6bf",
     "packages": [],
     "packages-dev": [
         {
@@ -2834,11 +2834,11 @@
         },
         {
             "name": "phpstan/phpstan",
-            "version": "2.4.0",
+            "version": "2.3.7",
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/phpstan/phpstan/zipball/ea68c21b4f16a6969196a8c663dcf58e7bae5504",
-                "reference": "ea68c21b4f16a6969196a8c663dcf58e7bae5504",
+                "url": "https://api.github.com/repos/phpstan/phpstan/zipball/90c91c2498849ab8cc4e873864bbf1cb2bf6ea12",
+                "reference": "90c91c2498849ab8cc4e873864bbf1cb2bf6ea12",
                 "shasum": ""
             },
             "require": {
@@ -2894,26 +2894,26 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-12-04T09:27:29+00:00",
-            "published-time": "2026-12-04T09:28:08+00:00"
+            "time": "2026-11-19T10:31:11+00:00",
+            "published-time": "2026-11-19T10:31:27+00:00"
         },
         {
             "name": "phpstan/phpstan-deprecation-rules",
-            "version": "2.0.7",
+            "version": "2.0.6",
             "source": {
                 "type": "git",
                 "url": "https://github.com/phpstan/phpstan-deprecation-rules.git",
-                "reference": "b0e238c8d05d309ef15064d83ee10426a33857a4"
+                "reference": "bcb050f0a5c923798ff408926ec5f9b9b59faafc"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/phpstan/phpstan-deprecation-rules/zipball/b0e238c8d05d309ef15064d83ee10426a33857a4",
-                "reference": "b0e238c8d05d309ef15064d83ee10426a33857a4",
+                "url": "https://api.github.com/repos/phpstan/phpstan-deprecation-rules/zipball/bcb050f0a5c923798ff408926ec5f9b9b59faafc",
+                "reference": "bcb050f0a5c923798ff408926ec5f9b9b59faafc",
                 "shasum": ""
             },
             "require": {
                 "php": "^7.4 || ^8.0",
-                "phpstan/phpstan": "^2.3.8"
+                "phpstan/phpstan": "^2.3.6"
             },
             "require-dev": {
                 "php-parallel-lint/php-parallel-lint": "^1.2",
@@ -2944,10 +2944,10 @@
             ],
             "support": {
                 "issues": "https://github.com/phpstan/phpstan-deprecation-rules/issues",
-                "source": "https://github.com/phpstan/phpstan-deprecation-rules/tree/2.0.7"
+                "source": "https://github.com/phpstan/phpstan-deprecation-rules/tree/2.0.6"
             },
-            "time": "2026-12-03T16:53:51+00:00",
-            "published-time": "2026-12-03T16:59:31+00:00"
+            "time": "2026-11-23T08:55:59+00:00",
+            "published-time": "2026-11-23T08:56:36+00:00"
         },
         {
             "name": "phpstan/phpstan-phpunit",
@@ -4289,16 +4289,16 @@
         },
         {
             "name": "ssch/typo3-rector",
-            "version": "v3.17.0",
+            "version": "v3.18.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/sabbelasichon/typo3-rector.git",
-                "reference": "cb10945312937426546c8abf4e8b12b3d84cc82f"
+                "reference": "8aa08a914269005919ef4d8da87c6e4ef9a15f70"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/sabbelasichon/typo3-rector/zipball/cb10945312937426546c8abf4e8b12b3d84cc82f",
-                "reference": "cb10945312937426546c8abf4e8b12b3d84cc82f",
+                "url": "https://api.github.com/repos/sabbelasichon/typo3-rector/zipball/8aa08a914269005919ef4d8da87c6e4ef9a15f70",
+                "reference": "8aa08a914269005919ef4d8da87c6e4ef9a15f70",
                 "shasum": ""
             },
             "require": {
@@ -4402,8 +4402,8 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-11-06T21:14:09+00:00",
-            "published-time": "2026-11-06T21:14:15+00:00"
+            "time": "2026-12-04T09:57:06+00:00",
+            "published-time": "2026-12-04T09:58:04+00:00"
         },
         {
             "name": "symfony/config",
