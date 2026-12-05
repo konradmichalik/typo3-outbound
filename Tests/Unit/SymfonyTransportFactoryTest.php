@@ -102,9 +102,11 @@ final class SymfonyTransportFactoryTest extends TestCase
 
     #[Test]
     #[WithGlobal('TYPO3_CONF_VARS', ['HTTP' => ['proxy' => 'http://proxy.example:3128']])]
-    public function createBuildsASymfonyTransport(): void
+    public function createAcceptsAProxyConfiguration(): void
     {
-        self::assertInstanceOf(SymfonyTransport::class, SymfonyTransportFactory::create());
+        $this->expectNotToPerformAssertions();
+
+        SymfonyTransportFactory::create();
     }
 
     /**

@@ -13,7 +13,7 @@ declare(strict_types=1);
 
 namespace KonradMichalik\Typo3Outbound\Tests\Unit;
 
-use KonradMichalik\Ttt\Attribute\WithGlobal;
+use KonradMichalik\Ttt\Attribute\{WithGlobal, WithTypo3ConfVars};
 use KonradMichalik\Typo3Outbound\Configuration\Configuration;
 use PHPUnit\Framework\Attributes\{CoversClass, DataProvider, Test};
 use PHPUnit\Framework\TestCase;
@@ -43,23 +43,21 @@ final class ConfigurationTest extends TestCase
 
     #[Test]
     #[DataProvider('cacheIdentifiers')]
-    public function aCacheConfiguredByTheProjectIsNotOverwritten(string $identifier): void
+    public function aCacheConfiguredByTheProjectIsNotOverwritten(string $identifier, WithTypo3ConfVars $projectConfiguration): void
     {
-        $GLOBALS['TYPO3_CONF_VARS'] = ['SYS' => ['caching' => ['cacheConfigurations' => [$identifier => ['backend' => 'ProjectBackend']]]]];
-
         Configuration::registerCaches();
 
         self::assertSame(['backend' => 'ProjectBackend'], $this->registeredCaches()[$identifier]);
     }
 
     /**
-     * @return iterable<string, array{string}>
+     * @return iterable<string, array{string, WithTypo3ConfVars}>
      */
     public static function cacheIdentifiers(): iterable
     {
-        yield 'outbound' => ['outbound'];
-        yield 'outbound_state' => ['outbound_state'];
-        yield 'outbound_proxies' => ['outbound_proxies'];
+        foreach (['outbound', 'outbound_state', 'outbound_proxies'] as $identifier) {
+            yield $identifier => [$identifier, new WithTypo3ConfVars(['SYS' => ['caching' => ['cacheConfigurations' => [$identifier => ['backend' => 'ProjectBackend']]]]])];
+        }
     }
 
     /**
