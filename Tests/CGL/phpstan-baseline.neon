@@ -41,9 +41,3 @@ parameters:
 			identifier: offsetAccess.nonOffsetAccessible
 			count: 1
 			path: ../../Classes/Configuration/Configuration.php
-
-		-
-			message: '#^Call to static method PHPUnit\\Framework\\Assert\:\:assertInstanceOf\(\) with ''KonradMichalik\\\\Outbound\\\\Transport\\\\SymfonyTransport'' and KonradMichalik\\Outbound\\Transport\\SymfonyTransport will always evaluate to true\.$#'
-			identifier: staticMethod.alreadyNarrowedType
-			count: 1
-			path: ../Unit/SymfonyTransportFactoryTest.php
