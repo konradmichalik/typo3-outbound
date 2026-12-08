@@ -83,4 +83,4 @@ final class ContactControllerTest extends FunctionalTestCase
 }
 ```
 
-The mock is removed after each test. In unit tests, `Outbound::create([...])->withTransport($mock)->api(ContactsApi::class)` composes the runtime without a container.
+The mock is removed after each test. In unit tests, `Outbound::create()->withTransport($mock)->api(ContactsApi::class)` composes the runtime without a container.
