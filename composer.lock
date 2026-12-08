@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "befc0c15e3f62d329677561553f2fc2f",
+    "content-hash": "bace6cf24c8805afef1d513596d6ee48",
     "packages": [
         {
             "name": "bacon/bacon-qr-code",
@@ -1223,16 +1223,16 @@
         },
         {
             "name": "konradmichalik/php-outbound",
-            "version": "0.2.0",
+            "version": "0.3.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/konradmichalik/php-outbound.git",
-                "reference": "cbbe6ac37740c48b98bbc74f01f687bbc6860c3c"
+                "reference": "b891eddb86a4c251b50a88c037f01b27acc9a1ef"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/konradmichalik/php-outbound/zipball/cbbe6ac37740c48b98bbc74f01f687bbc6860c3c",
-                "reference": "cbbe6ac37740c48b98bbc74f01f687bbc6860c3c",
+                "url": "https://api.github.com/repos/konradmichalik/php-outbound/zipball/b891eddb86a4c251b50a88c037f01b27acc9a1ef",
+                "reference": "b891eddb86a4c251b50a88c037f01b27acc9a1ef",
                 "shasum": ""
             },
             "require": {
@@ -1311,7 +1311,7 @@
                 "issues": "https://github.com/konradmichalik/php-outbound/issues",
                 "source": "https://github.com/konradmichalik/php-outbound"
             },
-            "time": "2026-11-30T08:08:24+00:00"
+            "time": "2026-12-08T08:34:52+00:00"
         },
         {
             "name": "lolli42/finediff",
@@ -6385,8 +6385,7 @@
                 "issues": "https://github.com/konradmichalik/ttt/issues",
                 "source": "https://github.com/konradmichalik/ttt/tree/0.9.0"
             },
-            "time": "2026-11-30T14:41:43+00:00",
-            "published-time": "2026-11-30T14:46:38+00:00"
+            "time": "2026-11-30T14:41:43+00:00"
         },
         {
             "name": "myclabs/deep-copy",
@@ -7589,8 +7588,7 @@
                     "type": "github"
                 }
             ],
-            "time": "2024-12-20T09:43:28+00:00",
-            "published-time": "2024-12-20T09:45:42+00:00"
+            "time": "2024-12-20T09:43:28+00:00"
         },
         {
             "name": "phpunit/phpunit",
@@ -10176,8 +10174,7 @@
                     "type": "membership"
                 }
             ],
-            "time": "2026-11-17T10:54:13+00:00",
-            "published-time": "2026-11-17T10:59:15+00:00"
+            "time": "2026-11-17T10:54:13+00:00"
         },
         {
             "name": "typo3/cms-reactions",
@@ -10803,8 +10800,7 @@
                 "issues": "https://github.com/TYPO3/testing-framework/issues",
                 "source": "https://github.com/TYPO3/testing-framework/tree/9.7.0"
             },
-            "time": "2026-09-16T16:46:54+00:00",
-            "published-time": "2026-09-16T16:50:25+00:00"
+            "time": "2026-09-16T16:46:54+00:00"
         },
         {
             "name": "webmozart/assert",
@@ -10885,5 +10881,5 @@
     "platform-overrides": {
         "php": "8.2"
     },
-    "plugin-api-version": "2.11.0"
+    "plugin-api-version": "2.9.0"
 }
