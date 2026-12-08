@@ -3,7 +3,7 @@
     "description": "Vendor libraries bundled into the extension for classic mode, maintained by hand, see AGENTS.md.",
     "require": {
         "cuyz/valinor": "^2.7",
-        "konradmichalik/php-outbound": "^0.3"
+        "konradmichalik/php-outbound": "^0.4"
     },
     "provide": {
         "psr/container": "*",
