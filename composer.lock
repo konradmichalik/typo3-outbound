@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "bace6cf24c8805afef1d513596d6ee48",
+    "content-hash": "4fbf88d3ca023355b5f2f6a62861aa31",
     "packages": [
         {
             "name": "bacon/bacon-qr-code",
@@ -1223,16 +1223,16 @@
         },
         {
             "name": "konradmichalik/php-outbound",
-            "version": "0.3.0",
+            "version": "0.4.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/konradmichalik/php-outbound.git",
-                "reference": "b891eddb86a4c251b50a88c037f01b27acc9a1ef"
+                "reference": "ebc1594254ab49c99e3fddd1914c4ba03b92363d"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/konradmichalik/php-outbound/zipball/b891eddb86a4c251b50a88c037f01b27acc9a1ef",
-                "reference": "b891eddb86a4c251b50a88c037f01b27acc9a1ef",
+                "url": "https://api.github.com/repos/konradmichalik/php-outbound/zipball/ebc1594254ab49c99e3fddd1914c4ba03b92363d",
+                "reference": "ebc1594254ab49c99e3fddd1914c4ba03b92363d",
                 "shasum": ""
             },
             "require": {
@@ -1241,14 +1241,15 @@
                 "ext-tokenizer": "*",
                 "php": "~8.2.0 || ~8.3.0 || ~8.4.0 || ~8.5.0 || ~8.6.0",
                 "psr/log": "^2.0 || ^3.0",
-                "symfony/console": "^7.4",
-                "symfony/dependency-injection": "^7.4",
-                "symfony/http-client": "^7.4.24",
+                "symfony/console": "^7.4 || ^8.1",
+                "symfony/dependency-injection": "^7.4 || ^8.1",
+                "symfony/http-client": "^7.4.24 || ^8.1.12",
                 "symfony/http-client-contracts": "^3.5",
-                "symfony/http-foundation": "^7.4.23",
-                "symfony/mime": "^7.4",
-                "symfony/rate-limiter": "^7.4.23",
-                "symfony/yaml": "^7.4"
+                "symfony/http-foundation": "^7.4.23 || ^8.1.11",
+                "symfony/mime": "^7.4 || ^8.1",
+                "symfony/rate-limiter": "^7.4.23 || ^8.1",
+                "symfony/service-contracts": "^3.5",
+                "symfony/yaml": "^7.4 || ^8.1"
             },
             "require-dev": {
                 "armin/editorconfig-cli": "^2.0",
@@ -1265,7 +1266,7 @@
                 "rector/rector": "^2.0",
                 "shipmonk/composer-dependency-analyser": "^1.8",
                 "spaze/phpstan-disallowed-calls": "^4.0",
-                "symfony/config": "^7.4",
+                "symfony/config": "^7.4 || ^8.1",
                 "tomasvotruba/cognitive-complexity": "^1.0",
                 "tomasvotruba/type-coverage": "^2.5"
             },
@@ -1311,7 +1312,7 @@
                 "issues": "https://github.com/konradmichalik/php-outbound/issues",
                 "source": "https://github.com/konradmichalik/php-outbound"
             },
-            "time": "2026-12-08T08:34:52+00:00"
+            "time": "2026-12-08T09:54:01+00:00"
         },
         {
             "name": "lolli42/finediff",
