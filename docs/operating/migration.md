@@ -58,22 +58,22 @@ Typical problems, all of them easy to miss in review:
 The connection and the resource:
 
 ```php
-#[Outbound\Connection(baseUri: new Setting('courses.baseUri'), allowedHosts: ['api.courses.example'])]
-#[Outbound\Auth\Bearer(token: new Secret('courses.token'))]
-#[Outbound\Retry(maxRetries: 2)]
+#[Connection(baseUri: new Setting('courses.baseUri'), allowedHosts: ['api.courses.example'])]
+#[Auth\Bearer(token: new Secret('courses.token'))]
+#[Retry(maxRetries: 2)]
 interface CourseApi {}
 
-#[Outbound\Resource('/courses')]
+#[Resource('/courses')]
 interface CoursesApi extends CourseApi
 {
     /** @return list<CourseDto> */
-    #[Outbound\Get(unwrap: 'data')]
-    #[Outbound\Cache(lifetime: 3600, tags: ['courses', 'courses_{category}'], staleOnError: 86400)]
-    public function list(#[Outbound\Query] string $category): array;
+    #[Get(unwrap: 'data')]
+    #[Cache(lifetime: 3600, tags: ['courses', 'courses_{category}'], staleOnError: 86400)]
+    public function list(#[Query] string $category): array;
 
-    #[Outbound\Get('/{id}', unwrap: 'data')]
-    #[Outbound\Cache(lifetime: 3600, tags: ['course_{id}'])]
-    #[Outbound\OnStatus(404, returns: null)]
+    #[Get('/{id}', unwrap: 'data')]
+    #[Cache(lifetime: 3600, tags: ['course_{id}'])]
+    #[OnStatus(404, returns: null)]
     public function find(int $id): ?CourseDto;
 }
 ```
