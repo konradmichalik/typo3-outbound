@@ -130,7 +130,7 @@ Build/verify.sh --no-live
 
 ## Submit a pull request
 
-After completing your work, **open a pull request** and provide a description of your changes. Ideally, your PR should reference an issue that explains the problem you are addressing.
+After completing your work, **open a pull request** and provide a description of your changes. Ideally, your PR should reference an issue that explains the problem you are addressing. Update the matching page in [docs/](docs/README.md) in the same pull request when a change affects a command, a setting or behaviour in TYPO3; attribute and runtime documentation lives in the core package.
 
 All mentioned code quality tools run automatically on pull requests and on pushes to `main`. For more details, see the relevant [workflows][1].
 
