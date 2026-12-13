@@ -13,11 +13,11 @@ The extension configuration holds global defaults only. Values of a connection l
 | [Proxy](#proxy) | `TYPO3_CONF_VARS` | none | Proxy for every outbound call |
 | [Caches](#caches) | caching framework | database, file for proxies | Response bodies, shared state, proxy code |
 
-Set them in the Install Tool under *Settings > Extension Configuration > typo3_outbound*, or in `config/system/additional.php`. A value that is not a positive number falls back to the default.
+Set them in the Install Tool under *Settings > Extension Configuration > typo3_outbound*, or in `config/system/additional.php`. Durations are in seconds. A value that is not a positive number falls back to the default; `maxResponseBytes` needs a whole number.
 
 ## `webTimeout`
 
-Total duration of one attempt in a web request (Symfony `max_duration`). An endpoint's `#[Timeout]` overrides it. Seconds unless stated otherwise.
+Total duration of one attempt in a web request (Symfony `max_duration`). `#[Timeout]` on an endpoint, resource or connection overrides it; it never exceeds the remaining `webBudget`.
 
 | Type | Default |
 | --- | --- |
@@ -29,7 +29,7 @@ $GLOBALS['TYPO3_CONF_VARS']['EXTENSIONS']['typo3_outbound']['webTimeout'] = 5;
 
 ## `cliTimeout`
 
-Total duration of one attempt in CLI, Scheduler and Messenger. Seconds unless stated otherwise.
+Total duration of one attempt in CLI (Scheduler, Messenger consumers). `#[Timeout]` overrides it too.
 
 | Type | Default |
 | --- | --- |
@@ -41,7 +41,7 @@ $GLOBALS['TYPO3_CONF_VARS']['EXTENSIONS']['typo3_outbound']['cliTimeout'] = 120;
 
 ## `webBudget`
 
-Time all outbound calls of one web request may take together, retries included. Seconds unless stated otherwise.
+Time all outbound calls of one web request may take together, retries included.
 
 | Type | Default |
 | --- | --- |
@@ -53,7 +53,7 @@ $GLOBALS['TYPO3_CONF_VARS']['EXTENSIONS']['typo3_outbound']['webBudget'] = 4;
 
 ## `webRetryAfterCap`
 
-A `Retry-After` header asking for longer than this in a web request fails the call instead of blocking the page. Seconds unless stated otherwise.
+A `Retry-After` header asking for longer than this in a web request fails the call instead of blocking the page. It also caps the backoff delay between retries.
 
 | Type | Default |
 | --- | --- |
@@ -65,7 +65,7 @@ $GLOBALS['TYPO3_CONF_VARS']['EXTENSIONS']['typo3_outbound']['webRetryAfterCap'] 
 
 ## `cliRetryAfterCap`
 
-The same cap for CLI, Scheduler and Messenger. Seconds unless stated otherwise.
+The same cap for CLI (Scheduler, Messenger consumers).
 
 | Type | Default |
 | --- | --- |

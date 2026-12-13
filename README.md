@@ -29,7 +29,7 @@ The goal is to replace the hand-written service wrapper per API: you declare wha
 - [**Fast pages**](https://github.com/konradmichalik/php-outbound/blob/main/docs/usage/features.md#caching): responses are cached and tied to the page cache, and a write can clear the pages showing the changed data
 - [**Pages keep rendering when an API fails**](https://github.com/konradmichalik/php-outbound/blob/main/docs/usage/features.md#timeouts-and-retries): short timeouts, safe retries, a circuit breaker and, if you allow it, stale data to bridge an outage
 - [**Secure by default**](https://github.com/konradmichalik/php-outbound/blob/main/docs/background.md#security-model): HTTPS only, allowed hosts, private networks blocked, secrets from the environment and redacted logs
-- [**Made for TYPO3**](docs/configuration.md): per-site credentials from site settings, the caching framework and console commands to inspect and call every endpoint
+- [**Made for TYPO3**](docs/README.md): per-site credentials from site settings, the caching framework and console commands to inspect and call every endpoint
 - [**Quick start from OpenAPI**](docs/reference.md#outboundgenerate): interfaces and DTOs generated from an OpenAPI document or a sample response
 - [**Tests without network**](docs/usage.md#test-with-mocks): mocks by endpoint instead of URL, in unit and functional tests
 
@@ -37,8 +37,8 @@ The goal is to replace the hand-written service wrapper per API: you declare wha
 
 ### Requirements
 
-* TYPO3 13.4 LTS or 14.x
-* PHP 8.2, 8.3, 8.4, or 8.5
+- TYPO3 13.4 LTS or 14.x
+- PHP 8.2, 8.3, 8.4, or 8.5
 
 ### Composer
 
@@ -87,11 +87,11 @@ final readonly class ForecastService
 
 That's it: `temperatureIn('Dresden')` sends `GET https://api.weather.example.com/forecast/Dresden`, checks the JSON response against the declared shape and reads its `temperature`. For larger responses, return a DTO class instead of an array shape. Every interface with `#[Connection]` or `#[Resource]` that your `Configuration/Services.yaml` resource covers becomes a service.
 
-Everything else is opt-in on top of that: resources, settings per site, DTOs, retries and caching, all declared with attributes. See [Defining endpoints](https://github.com/konradmichalik/php-outbound/blob/main/docs/usage/endpoints.md) and [Features](https://github.com/konradmichalik/php-outbound/blob/main/docs/usage/features.md).
+Everything else is opt-in on top of that: resources, settings and secrets per site, DTOs, retries, caching and status mapping, all declared with attributes. See [Defining endpoints](https://github.com/konradmichalik/php-outbound/blob/main/docs/usage/endpoints.md) and [Features](https://github.com/konradmichalik/php-outbound/blob/main/docs/usage/features.md).
 
 ## 📚 Documentation
 
-Full documentation lives in [`docs/`](docs/README.md). Declaring APIs and their behaviour is not specific to TYPO3 and is documented in the core package [`konradmichalik/php-outbound`](https://github.com/konradmichalik/php-outbound): [Defining endpoints](https://github.com/konradmichalik/php-outbound/blob/main/docs/usage/endpoints.md), [Features](https://github.com/konradmichalik/php-outbound/blob/main/docs/usage/features.md), [Attributes](https://github.com/konradmichalik/php-outbound/blob/main/docs/reference/attributes.md), and [architecture and security model](https://github.com/konradmichalik/php-outbound/blob/main/docs/background.md).
+Full documentation lives in [`docs/`](docs/README.md). Attributes and runtime behaviour are documented in the core package [`konradmichalik/php-outbound`](https://github.com/konradmichalik/php-outbound).
 
 | Chapter | What's inside |
 | --- | --- |

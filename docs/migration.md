@@ -13,7 +13,7 @@ The framework-agnostic parts moved into the package [`konradmichalik/php-outboun
 | `KonradMichalik\Typo3Outbound\Value\SiteSetting` | `KonradMichalik\Outbound\Value\Setting` |
 | `CallContext::siteIdentifier()` | `CallContext::scope()`, only relevant for your own `CallContext` implementations |
 | `StaticCallContext(site: …)` | `StaticCallContext(scope: …)` |
-| `KonradMichalik\Typo3Outbound\Typo3\RequestContext` and the other adapters | `KonradMichalik\Typo3Outbound\Context\RequestContext`; the adapters now live in `Cache`, `Context`, `Resilience`, `Proxy`, `Mapping` and `Configuration` below `KonradMichalik\Typo3Outbound` |
+| `KonradMichalik\Typo3Outbound\Typo3\RequestContext` and the other adapters | `KonradMichalik\Typo3Outbound\Context\RequestContext`; the adapters now live in `Cache`, `Configuration`, `Context`, `Mapping`, `Middleware`, `Proxy`, `Resilience` and `Transport` below `KonradMichalik\Typo3Outbound` |
 | `outbound:call … --site=main` | `outbound:call … --scope=main` |
 
 Exception codes, attributes and their parameters stay the same. Replace the namespaces with a search and replace over your code, then flush all caches so the generated proxies and the container are rebuilt.

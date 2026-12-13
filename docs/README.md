@@ -9,5 +9,3 @@ Running php-outbound in TYPO3. Declaring APIs and their behaviour is not specifi
 | [Reference](reference.md) | The console commands |
 | [Migration](migration.md) | Upgrading from 0.1 to 0.2 |
 | [Background](background.md) | Performance in TYPO3 |
-
-`Build/verify.sh` runs every check that needs DDEV, a database or network access, see [CONTRIBUTING.md](../CONTRIBUTING.md#full-verification).
