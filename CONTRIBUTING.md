@@ -114,7 +114,7 @@ ddev benchmark
 ddev benchmark 14 100
 ```
 
-The report shows the median and p95 of `timing.total_ms` and the median query count per scenario. Current figures are in [Background](docs/background/README.md#performance).
+The report shows the median and p95 of `timing.total_ms` and the median query count per scenario. Current figures are in [Background](docs/background.md#performance).
 
 ## Full verification
 

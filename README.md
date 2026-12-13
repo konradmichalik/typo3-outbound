@@ -29,9 +29,9 @@ The goal is to replace the hand-written service wrapper per API: you declare wha
 - [**Fast pages**](https://github.com/konradmichalik/php-outbound/blob/main/docs/features/README.md#caching): responses are cached and tied to the page cache, and a write can clear the pages showing the changed data
 - [**Pages keep rendering when an API fails**](https://github.com/konradmichalik/php-outbound/blob/main/docs/features/README.md#timeouts-and-retries): short timeouts, safe retries, a circuit breaker and, if you allow it, stale data to bridge an outage
 - [**Secure by default**](https://github.com/konradmichalik/php-outbound/blob/main/docs/background/README.md#security-model): HTTPS only, allowed hosts, private networks blocked, secrets from the environment and redacted logs
-- [**Made for TYPO3**](docs/operating/README.md): per-site credentials from site settings, the caching framework and console commands to inspect and call every endpoint
-- [**Quick start from OpenAPI**](docs/operating/README.md#commands): interfaces and DTOs generated from an OpenAPI document or a sample response
-- [**Tests without network**](docs/operating/README.md#testing): mocks by endpoint instead of URL, in unit and functional tests
+- [**Made for TYPO3**](docs/usage.md): per-site credentials from site settings, the caching framework and console commands to inspect and call every endpoint
+- [**Quick start from OpenAPI**](docs/usage.md#commands): interfaces and DTOs generated from an OpenAPI document or a sample response
+- [**Tests without network**](docs/usage.md#testing): mocks by endpoint instead of URL, in unit and functional tests
 
 ## 🔥 Installation
 
@@ -118,9 +118,9 @@ Full documentation lives in [`docs/`](docs/README.md):
 |------|---------------|
 | [Defining endpoints](https://github.com/konradmichalik/php-outbound/blob/main/docs/endpoints/README.md) | Connections, resources, endpoints, parameters, return types, DTOs and naming: the only part you need to call an API |
 | [Features](https://github.com/konradmichalik/php-outbound/blob/main/docs/features/README.md) | Caching, retries and timeouts, rate limits, circuit breaker, pagination, formats, deferred calls and API conventions |
-| [Operating it](docs/operating/README.md) | Installation, configuration, caches, the console commands and testing with mocks |
-| [Background](docs/background/README.md) | Performance figures in TYPO3; [architecture, security model and comparison](https://github.com/konradmichalik/php-outbound/blob/main/docs/background/README.md) live in the core package |
-| [Migrating a wrapper](docs/operating/migration.md) | How to replace an existing service wrapper step by step |
+| [Operating it](docs/usage.md) | Installation, configuration, caches, the console commands and testing with mocks |
+| [Background](docs/background.md) | Performance figures in TYPO3; [architecture, security model and comparison](https://github.com/konradmichalik/php-outbound/blob/main/docs/background/README.md) live in the core package |
+| [Migrating a wrapper](docs/migration.md) | How to replace an existing service wrapper step by step |
 
 > [!TIP]
 > Offering endpoints instead of consuming them? <img src="https://github.com/konradmichalik/typo3-routing/raw/main/Resources/Public/Icons/Extension.png?raw=true" width="16" height="16" alt=""> [`typo3-routing`](https://github.com/konradmichalik/typo3-routing) declares frontend endpoints with a `#[Route]` attribute on a controller method.
