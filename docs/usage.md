@@ -1,10 +1,8 @@
-# Operating
+# Usage
 
-## Installation
+Tasks for running php-outbound in TYPO3: registering API interfaces, calling them outside a request, testing and replacing an existing service wrapper. Declaring endpoints and their behaviour is documented in the core: [Defining endpoints](https://github.com/konradmichalik/php-outbound/blob/main/docs/usage/endpoints.md) and [Features](https://github.com/konradmichalik/php-outbound/blob/main/docs/usage/features.md).
 
-```bash
-composer require konradmichalik/typo3-outbound
-```
+## Register API interfaces
 
 Interfaces with `#[Connection]` or `#[Resource]` below your `Services.yaml` resource are registered automatically. Interfaces outside it or in its `exclude` paths need `OutboundServices::discover()` in `Configuration/Services.php`:
 
@@ -20,27 +18,7 @@ return static function (ContainerConfigurator $configurator, ContainerBuilder $b
 
 Invalid declarations fail the container build.
 
-## Configuration
-
-Extension configuration holds global defaults only: `webTimeout`, `cliTimeout`, `webBudget`, `webRetryAfterCap`, `cliRetryAfterCap`, `maxResponseBytes`. Values of a connection live on its interface and in environment variables or site settings.
-
-### Proxy
-
-Outbound calls use the proxy from `$GLOBALS['TYPO3_CONF_VARS']['HTTP']['proxy']`, like TYPO3's own requests. A string applies to every call. Of the array form, `https` is used if set, otherwise `http`, for all schemes, since Symfony HttpClient takes a single proxy; the `no` list becomes the hosts that bypass it. Without the setting, the `http_proxy`, `https_proxy` and `no_proxy` environment variables apply as before. Other `HTTP` options such as timeouts or `verify` are not taken over; those belong to the connection attributes.
-
-A proxy configured here is trusted by the private network block, so it may have a private address, as an internal proxy usually does. Every other private address stays blocked, hosts from `no` included. Behind a proxy there is no protection against DNS rebinding, because the proxy resolves the name; deny private destinations at the proxy. A proxy set only through the `HTTPS_PROXY` environment variable is not trusted, so a private one fails every call, and `outbound:lint` warns about that variable only, not about the TYPO3 setting.
-
-## Caches
-
-| Cache | Content | Group |
-|-------|---------|-------|
-| `outbound` | response bodies | pages, all |
-| `outbound_state` | breaker, quotas, tokens, ETags, rate limiter | system |
-| `outbound_proxies` | generated proxy code | system |
-
-Use a shared backend such as Redis for `outbound_state` on multi-server setups. The miss lock uses TYPO3's locking API; its file and semaphore strategies only coordinate processes on one server.
-
-## Site context outside requests
+## Call an API outside a request
 
 CLI, Scheduler and Messenger have no current site. Select one with `--scope=main` (the site identifier) on `outbound:call`, or in your own code with `withSite()` of the injected `RequestContext`:
 
@@ -48,21 +26,7 @@ CLI, Scheduler and Messenger have no current site. Select one with `--scope=main
 $contact = $this->requestContext->withSite('main', fn () => $this->contacts->find(42));
 ```
 
-## Commands
-
-| Command | Purpose |
-|---------|---------|
-| `outbound:debug [connection] [--format=json]` | endpoints with effective configuration and origin |
-| `outbound:lint [--strict]` | likely mistakes the build accepts |
-| `outbound:call Key name=value [--scope] [--dry-run]` | call an endpoint or show the redacted request; unknown argument names fail |
-| `outbound:health` | run `#[HealthCheck]` endpoints, report deprecations; exit code 1 on failure |
-| `outbound:cache:flush connection` | flush cached responses and pages of a connection |
-| `outbound:make:dto Class --from=sample.json --namespace=... --output=...` | DTO scaffolds from a sample |
-| `outbound:generate --from=openapi.yaml --name=X --namespace=... --output=...` | interfaces and DTOs from OpenAPI |
-
-Each command explains its arguments, examples and exit codes with `--help`, e.g. `vendor/bin/typo3 outbound:call --help`.
-
-## Testing
+## Test with mocks
 
 `MockTransport` answers by endpoint and arguments, never by URL; unexpected calls fail.
 
@@ -84,3 +48,131 @@ final class ContactControllerTest extends FunctionalTestCase
 ```
 
 The mock is removed after each test. In unit tests, `Outbound::create()->withTransport($mock)->api(ContactsApi::class)` composes the runtime without a container.
+
+## Replace a service wrapper
+
+Most projects already talk to their APIs through a hand-written service. This guide moves a typical one to typo3-outbound. The example is a course API: one list, one detail endpoint, a bearer token, a cache.
+
+1. **Inventory the calls.** List every URL, method, parameter and response the service uses. `outbound:make:dto` turns a saved response into DTO scaffolds; `outbound:generate` does the whole API if there is an OpenAPI document.
+2. **Move configuration.** Base URI into a site setting (`courses.baseUri`), the token into an environment variable referenced by a site setting (`courses.token: 'env:COURSES_TOKEN'`). Remove both from extension configuration.
+3. **Declare connection, resources and DTOs.** Place them below the folder your `Services.yaml` resource covers, not in an `exclude` path; they are registered automatically.
+4. **Decide the behaviour per endpoint.** Cache lifetime and tags, `staleOnError`, `#[OnStatus]` for expected statuses, `#[InvalidatesCache]` on writes. Run `outbound:debug` to see the effective configuration and `outbound:lint` for likely mistakes.
+5. **Replace the service.** Inject the resource interface where the service was used. Keep the old service as a thin adapter for a while if many places use it.
+6. **Make failures visible.** Catch `ApiException` (or a specific subclass) where a fallback makes sense; do not swallow errors into empty arrays.
+7. **Test by endpoint.** `OutboundTestTrait::mockEndpoint()` in functional tests, `MockTransport` in unit tests.
+8. **Check the request and the page.** `outbound:call CoursesApi::list category=yoga --scope=main --dry-run` shows the request with the settings of site `main`; a page using the data must carry the `courses` tag in its page cache entry.
+
+<details>
+<summary>Before: a typical hand-written service</summary>
+
+```php
+final class CourseService
+{
+    public function __construct(
+        private readonly RequestFactory $requestFactory,
+        private readonly FrontendInterface $cache, // injected cache "courses"
+        private readonly ExtensionConfiguration $configuration,
+        private readonly LoggerInterface $logger,
+    ) {}
+
+    /**
+     * @return list<array<string, mixed>>
+     */
+    public function courses(string $category): array
+    {
+        $key = 'courses_'.md5($category);
+        if (is_array($cached = $this->cache->get($key))) {
+            return $cached;
+        }
+        $config = $this->configuration->get('my_site');
+        try {
+            $response = $this->requestFactory->request(
+                $config['courseApiUrl'].'/courses?category='.$category,
+                'GET',
+                ['headers' => ['Authorization' => 'Bearer '.$config['courseApiToken']], 'timeout' => 30],
+            );
+            $data = json_decode((string) $response->getBody(), true);
+        } catch (\Throwable $exception) {
+            $this->logger->error('Course API failed: '.$exception->getMessage());
+
+            return [];
+        }
+        $this->cache->set($key, $data['data'] ?? [], ['courses'], 3600);
+
+        return $data['data'] ?? [];
+    }
+}
+```
+
+Typical problems, all of them easy to miss in review:
+
+- the category is concatenated into the URL without encoding
+- the token sits in extension configuration, often committed
+- 30 s timeout inside a page request; no retry, or a retry loop that also repeats writes
+- the page cache does not know the data; editors flush everything to see changes
+- a failure returns `[]`, so the page silently shows "no courses"
+- arrays all the way down; a renamed field breaks the template, not the code
+- tests need a real API or a mocked Guzzle stack
+
+</details>
+
+<details>
+<summary>After: connection, resource, DTO and controller</summary>
+
+The connection and the resource:
+
+```php
+#[Connection(baseUri: new Setting('courses.baseUri'), allowedHosts: ['api.courses.example'])]
+#[Auth\Bearer(token: new Secret('courses.token'))]
+#[Retry(maxRetries: 2)]
+interface CourseApi {}
+
+#[Resource('/courses')]
+interface CoursesApi extends CourseApi
+{
+    /** @return list<CourseDto> */
+    #[Get(unwrap: 'data')]
+    #[Cache(lifetime: 3600, tags: ['courses', 'courses_{category}'], staleOnError: 86400)]
+    public function list(#[Query] string $category): array;
+
+    #[Get('/{id}', unwrap: 'data')]
+    #[Cache(lifetime: 3600, tags: ['course_{id}'])]
+    #[OnStatus(404, returns: null)]
+    public function find(int $id): ?CourseDto;
+}
+```
+
+The DTO:
+
+```php
+final readonly class CourseDto
+{
+    public function __construct(
+        public int $id,
+        public string $title,
+        public ?\DateTimeImmutable $startsAt = null,
+    ) {}
+}
+```
+
+The consumer:
+
+```php
+final class CourseController extends ActionController
+{
+    public function __construct(private readonly CoursesApi $courses) {}
+
+    public function listAction(string $category): ResponseInterface
+    {
+        try {
+            $this->view->assign('courses', $this->courses->list($category));
+        } catch (ApiException $exception) {
+            $this->view->assign('unavailable', true);
+        }
+
+        return $this->htmlResponse();
+    }
+}
+```
+
+</details>

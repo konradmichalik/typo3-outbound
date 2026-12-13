@@ -1,6 +1,6 @@
 # Background
 
-Architecture, security model and the comparison with Saloon are described [in the core package](https://github.com/konradmichalik/php-outbound/blob/main/docs/background/README.md).
+What the extension costs per request in TYPO3. Architecture, security model and the comparison with Saloon are described [in the core package](https://github.com/konradmichalik/php-outbound/blob/main/docs/background.md).
 
 ## Performance
 
