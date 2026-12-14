@@ -1,12 +1,11 @@
 # Documentation
 
-Declaring APIs and their behaviour is not specific to TYPO3 and is documented with the core package [`konradmichalik/php-outbound`](https://github.com/konradmichalik/php-outbound). This part covers running it in TYPO3.
+Running php-outbound in TYPO3. Declaring APIs and their behaviour is not specific to TYPO3 and is documented in the core package [`konradmichalik/php-outbound`](https://github.com/konradmichalik/php-outbound): [Defining endpoints](https://github.com/konradmichalik/php-outbound/blob/main/docs/usage/endpoints.md), [Features](https://github.com/konradmichalik/php-outbound/blob/main/docs/usage/features.md), [Attributes](https://github.com/konradmichalik/php-outbound/blob/main/docs/reference/attributes.md), and [architecture and security model](https://github.com/konradmichalik/php-outbound/blob/main/docs/background.md).
 
-| Group | What's inside |
-|-------|---------------|
-| [Defining endpoints](https://github.com/konradmichalik/php-outbound/blob/main/docs/endpoints/README.md) (core) | Connections, resources, endpoints, parameters, return types, DTOs, large APIs, naming |
-| [Features](https://github.com/konradmichalik/php-outbound/blob/main/docs/features/README.md) (core) | Caching, retries and timeouts, rate limits, circuit breaker, pagination, formats, deferred calls, API conventions |
-| [Operating](operating/README.md) | Installation, configuration, caches, commands, testing |
-| [Background](background/README.md) | Performance in TYPO3; [architecture and security model](https://github.com/konradmichalik/php-outbound/blob/main/docs/background/README.md) in the core |
-
-[Migrating a service wrapper](operating/migration.md) replaces an existing integration step by step, and lists what changed from 0.1 to 0.2. `Build/verify.sh` runs every check that needs DDEV, a database or network access.
+| Chapter | What's inside |
+| --- | --- |
+| [Usage](usage.md) | Registering API interfaces, calling them outside a request, testing with mocks, replacing a service wrapper |
+| [Configuration](configuration.md) | Extension configuration, proxy and caches |
+| [Reference](reference.md) | The console commands |
+| [Migration](migration.md) | Upgrading from 0.1 to 0.2 |
+| [Background](background.md) | Performance in TYPO3 |

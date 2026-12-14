@@ -26,8 +26,10 @@ TYPO3 extension `typo3_outbound` (`konradmichalik/typo3-outbound`): the TYPO3 in
 - `Configuration/Services.yaml`: wiring of the TYPO3 adapters, caches and console commands
 - `Tests/Functional/Fixtures/Extensions/outbound_petstore/`: self-contained fixture extension: Petstore interfaces (`KonradMichalik\OutboundPetstore\Api`), DTOs, responses, mock transport and an Extbase plugin as TYPO3 frontend; installed as sitepackage by DDEV. `Api`, `Dto`, `Transport` and `Resources/Private/Responses` are a derived copy of `tests/src/Fixtures/Petstore` in the core, because `Tests/` is not part of the Composer dist
 - `Tests/Acceptance/Fixtures/`: DDEV install fixtures (site config with the Petstore site set)
+- `docs/`: TYPO3-specific documentation on the repo-docs chapter catalog, indexed in `docs/README.md`. Attributes and runtime behaviour are documented in the core package; link there instead of repeating them. Update the matching page in the same commit as the change
 
 Gotchas:
+
 - The core is bundled into the TER artefact by `typo3-vendor-bundler` (`autoload.enabled: true`). `Resources/Private/Libs/composer.json` is maintained by hand until [typo3-vendor-bundler#130](https://github.com/eliashaeussler/typo3-vendor-bundler/pull/130) is released, then delete it. `symfony/http-foundation` is `7.99.0` there instead of `*`, because `*` matches the `<6.4` conflict of `symfony/http-client`. After changing requirements, sync its `require` with the root `composer.json` (and its `provide` when the supported TYPO3 versions change), run `composer bundle -v`, then remove `Resources/Private/Libs/vendor` and restore the `composer.json` the command rewrote
 - `Services.php` loads before `Services.yaml`; definitions in `Services.yaml` for a core class replace the ones from the resource scan
 
