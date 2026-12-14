@@ -89,6 +89,10 @@ That's it: `temperatureIn('Dresden')` sends `GET https://api.weather.example.com
 
 Everything else is opt-in on top of that: resources, settings and secrets per site, DTOs, retries, caching and status mapping, all declared with attributes. See [Defining endpoints](https://github.com/konradmichalik/php-outbound/blob/main/docs/usage/endpoints.md) and [Features](https://github.com/konradmichalik/php-outbound/blob/main/docs/usage/features.md).
 
+## 🔗 Related
+
+- <img src="https://github.com/konradmichalik/typo3-routing/raw/main/Resources/Public/Icons/Extension.png?raw=true" width="16" height="16" alt=""> [`typo3-routing`](https://github.com/konradmichalik/typo3-routing) offers endpoints instead of consuming them: it declares frontend endpoints with a `#[Route]` attribute on a controller method.
+
 ## 📚 Documentation
 
 Full documentation lives in [`docs/`](docs/README.md). Attributes and runtime behaviour are documented in the core package [`konradmichalik/php-outbound`](https://github.com/konradmichalik/php-outbound).
@@ -100,9 +104,6 @@ Full documentation lives in [`docs/`](docs/README.md). Attributes and runtime be
 | [Reference](docs/reference.md) | The console commands |
 | [Migration](docs/migration.md) | Upgrading from 0.1 to 0.2 |
 | [Background](docs/background.md) | Performance in TYPO3 |
-
-> [!TIP]
-> Offering endpoints instead of consuming them? <img src="https://github.com/konradmichalik/typo3-routing/raw/main/Resources/Public/Icons/Extension.png?raw=true" width="16" height="16" alt=""> [`typo3-routing`](https://github.com/konradmichalik/typo3-routing) declares frontend endpoints with a `#[Route]` attribute on a controller method.
 
 ## 🧑‍💻 Contributing
 
