@@ -14,6 +14,7 @@ declare(strict_types=1);
 namespace KonradMichalik\Typo3Outbound\Tests\Unit;
 
 use KonradMichalik\Outbound\Exception\MissingContext;
+use KonradMichalik\Ttt\Http\Requests;
 use KonradMichalik\Typo3Outbound\Context\RequestContext;
 use LogicException;
 use PHPUnit\Framework\Attributes\{CoversClass, Test};
@@ -53,7 +54,7 @@ final class RequestContextTest extends TestCase
     public function aSiteAttributeThatIsNotASiteIsIgnored(): void
     {
         $context = $this->context([]);
-        $context->setRequest((new ServerRequest('https://localhost/'))->withAttribute('site', 'petstore'));
+        $context->setRequest(Requests::get('https://localhost/')->withAttribute('site', 'petstore')->build());
 
         self::assertNull($context->scope());
     }
@@ -72,7 +73,7 @@ final class RequestContextTest extends TestCase
     public function aLanguageAttributeThatIsNotASiteLanguageIsIgnored(): void
     {
         $context = $this->context([]);
-        $context->setRequest((new ServerRequest('https://localhost/'))->withAttribute('language', 'de'));
+        $context->setRequest(Requests::get('https://localhost/')->withAttribute('language', 'de')->build());
 
         self::assertNull($context->language());
     }
@@ -168,6 +169,6 @@ final class RequestContextTest extends TestCase
 
     private function request(Site $site): ServerRequest
     {
-        return (new ServerRequest('https://localhost/'))->withAttribute('site', $site);
+        return Requests::get('https://localhost/')->withAttribute('site', $site)->build();
     }
 }

@@ -13,6 +13,8 @@ declare(strict_types=1);
 
 namespace KonradMichalik\Typo3Outbound\Tests\Unit;
 
+use KonradMichalik\Ttt\Http\Requests;
+use KonradMichalik\Ttt\Reflection\ObjectBuilder;
 use KonradMichalik\Typo3Outbound\Context\RequestContext;
 use KonradMichalik\Typo3Outbound\Middleware\RequestContextMiddleware;
 use LogicException;
@@ -20,8 +22,7 @@ use PHPUnit\Framework\Attributes\{CoversClass, Test};
 use PHPUnit\Framework\TestCase;
 use Psr\Http\Message\{ResponseInterface, ServerRequestInterface};
 use Psr\Http\Server\RequestHandlerInterface;
-use ReflectionClass;
-use TYPO3\CMS\Core\Http\{Response, ServerRequest};
+use TYPO3\CMS\Core\Http\Response;
 use TYPO3\CMS\Core\Site\SiteFinder;
 
 /**
@@ -36,7 +37,7 @@ final class RequestContextMiddlewareTest extends TestCase
     public function theRequestIsAvailableWhileTheHandlerRunsAndTheResponseIsPassedThrough(): void
     {
         $context = $this->context();
-        $request = new ServerRequest('https://localhost/');
+        $request = Requests::get('https://localhost/')->build();
         $response = new Response();
         $seen = null;
         $handler = $this->handler(static function () use ($context, &$seen, $response): ResponseInterface {
@@ -55,10 +56,10 @@ final class RequestContextMiddlewareTest extends TestCase
     public function thePreviousRequestIsRestoredAfterwards(): void
     {
         $context = $this->context();
-        $outer = new ServerRequest('https://localhost/outer');
+        $outer = Requests::get('https://localhost/outer')->build();
         $context->setRequest($outer);
 
-        (new RequestContextMiddleware($context))->process(new ServerRequest('https://localhost/inner'), $this->handler(static fn (): ResponseInterface => new Response()));
+        (new RequestContextMiddleware($context))->process(Requests::get('https://localhost/inner')->build(), $this->handler(static fn (): ResponseInterface => new Response()));
 
         self::assertSame($outer, $context->request());
     }
@@ -70,7 +71,7 @@ final class RequestContextMiddlewareTest extends TestCase
         $handler = $this->handler(static fn (): never => throw new LogicException('boom', 1764940001));
 
         try {
-            (new RequestContextMiddleware($context))->process(new ServerRequest('https://localhost/'), $handler);
+            (new RequestContextMiddleware($context))->process(Requests::get('https://localhost/')->build(), $handler);
             self::fail('The exception has to propagate.');
         } catch (LogicException) {
             self::assertNull($context->request());
@@ -79,7 +80,7 @@ final class RequestContextMiddlewareTest extends TestCase
 
     private function context(): RequestContext
     {
-        return new RequestContext((new ReflectionClass(SiteFinder::class))->newInstanceWithoutConstructor());
+        return new RequestContext(ObjectBuilder::withoutConstructor(SiteFinder::class)->build());
     }
 
     /**
