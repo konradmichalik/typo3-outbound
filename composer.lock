@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "b8e49cb9d8dcdd0c05317a67ab4073f7",
+    "content-hash": "2dac62fe04e6c19a357358a5a57e4a37",
     "packages": [
         {
             "name": "bacon/bacon-qr-code",
@@ -1223,16 +1223,16 @@
         },
         {
             "name": "konradmichalik/php-outbound",
-            "version": "0.4.0",
+            "version": "0.5.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/konradmichalik/php-outbound.git",
-                "reference": "ebc1594254ab49c99e3fddd1914c4ba03b92363d"
+                "reference": "fd304bd3078de83299850ff47f9c8cb556a2a5b7"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/konradmichalik/php-outbound/zipball/ebc1594254ab49c99e3fddd1914c4ba03b92363d",
-                "reference": "ebc1594254ab49c99e3fddd1914c4ba03b92363d",
+                "url": "https://api.github.com/repos/konradmichalik/php-outbound/zipball/fd304bd3078de83299850ff47f9c8cb556a2a5b7",
+                "reference": "fd304bd3078de83299850ff47f9c8cb556a2a5b7",
                 "shasum": ""
             },
             "require": {
@@ -1312,7 +1312,7 @@
                 "issues": "https://github.com/konradmichalik/php-outbound/issues",
                 "source": "https://github.com/konradmichalik/php-outbound"
             },
-            "time": "2026-12-08T09:54:01+00:00"
+            "time": "2026-12-14T13:48:04+00:00"
         },
         {
             "name": "lolli42/finediff",
@@ -6386,8 +6386,7 @@
                 "issues": "https://github.com/konradmichalik/ttt/issues",
                 "source": "https://github.com/konradmichalik/ttt/tree/0.10.0"
             },
-            "time": "2026-12-14T10:13:53+00:00",
-            "published-time": "2026-12-14T10:18:09+00:00"
+            "time": "2026-12-14T10:13:53+00:00"
         },
         {
             "name": "myclabs/deep-copy",
@@ -10883,5 +10882,5 @@
     "platform-overrides": {
         "php": "8.2"
     },
-    "plugin-api-version": "2.11.0"
+    "plugin-api-version": "2.9.0"
 }

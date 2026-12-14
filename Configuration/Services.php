@@ -36,9 +36,11 @@ return static function (ContainerConfigurator $configurator, ContainerBuilder $c
         ->exclude([
             $directory.'/Attribute/*',
             $directory.'/Codegen/*',
+            $directory.'/Contract/*',
             $directory.'/Enum/*',
             $directory.'/Exception/*',
             $directory.'/Format/*',
+            $directory.'/Spec/*',
             $directory.'/Metadata/{ConnectionMetadata,EndpointMetadata,ParameterMetadata,ReturnType,Naming,TypeResolver,MetadataFactory}.php',
             $directory.'/Value/*',
             $directory.'/Outbound.php',
