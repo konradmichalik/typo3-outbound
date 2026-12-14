@@ -41,7 +41,7 @@ return static function (ContainerConfigurator $configurator, ContainerBuilder $c
             $directory.'/Exception/*',
             $directory.'/Format/*',
             $directory.'/Spec/*',
-            $directory.'/Metadata/{ConnectionMetadata,EndpointMetadata,ParameterMetadata,ReturnType,Naming,TypeResolver,MetadataFactory}.php',
+            $directory.'/Metadata/{ConnectionMetadata,EndpointMetadata,ParameterMetadata,ReturnType,Naming,TypeResolver,MetadataFactory,Attributes,ParameterReader,ReturnTypeReader,ValueValidator,PathAndTagValidator}.php',
             $directory.'/Value/*',
             $directory.'/Outbound.php',
             $directory.'/Testing/*',
