@@ -14,10 +14,10 @@ declare(strict_types=1);
 namespace KonradMichalik\Typo3Outbound\Tests\Unit;
 
 use KonradMichalik\Outbound\Runtime\Settings;
+use KonradMichalik\Ttt\Attribute\{WithExtensionConfiguration, WithTypo3ConfVars};
 use KonradMichalik\Typo3Outbound\Configuration\SettingsFactory;
 use PHPUnit\Framework\Attributes\{CoversClass, Test};
 use PHPUnit\Framework\TestCase;
-use RuntimeException;
 use TYPO3\CMS\Core\Configuration\ExtensionConfiguration;
 
 /**
@@ -29,12 +29,10 @@ use TYPO3\CMS\Core\Configuration\ExtensionConfiguration;
 final class SettingsFactoryTest extends TestCase
 {
     #[Test]
+    #[WithExtensionConfiguration('typo3_outbound', ['webTimeout' => '1.5', 'maxResponseBytes' => '1024'])]
     public function extensionConfigurationValuesBecomeSettings(): void
     {
-        $configuration = $this->createMock(ExtensionConfiguration::class);
-        $configuration->expects(self::once())->method('get')->with('typo3_outbound')->willReturn(['webTimeout' => '1.5', 'maxResponseBytes' => '1024']);
-
-        $settings = (new SettingsFactory($configuration))->create();
+        $settings = (new SettingsFactory(new ExtensionConfiguration()))->create();
 
         self::assertSame(1.5, $settings->webTimeout);
         self::assertSame(1024, $settings->maxResponseBytes);
@@ -44,18 +42,13 @@ final class SettingsFactoryTest extends TestCase
     #[Test]
     public function aMissingExtensionConfigurationFallsBackToDefaults(): void
     {
-        $configuration = $this->createMock(ExtensionConfiguration::class);
-        $configuration->method('get')->willThrowException(new RuntimeException('not configured'));
-
-        self::assertEquals(new Settings(), (new SettingsFactory($configuration))->create());
+        self::assertEquals(new Settings(), (new SettingsFactory(new ExtensionConfiguration()))->create());
     }
 
     #[Test]
+    #[WithTypo3ConfVars(['EXTENSIONS' => ['typo3_outbound' => 'unexpected']])]
     public function aNonArrayConfigurationFallsBackToDefaults(): void
     {
-        $configuration = $this->createMock(ExtensionConfiguration::class);
-        $configuration->method('get')->willReturn('unexpected');
-
-        self::assertEquals(new Settings(), (new SettingsFactory($configuration))->create());
+        self::assertEquals(new Settings(), (new SettingsFactory(new ExtensionConfiguration()))->create());
     }
 }
