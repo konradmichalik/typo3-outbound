@@ -14,13 +14,13 @@ declare(strict_types=1);
 namespace KonradMichalik\Typo3Outbound\Tests\Unit;
 
 use KonradMichalik\Ttt\Attribute\WithGlobal;
+use KonradMichalik\Ttt\Http\Requests;
+use KonradMichalik\Ttt\Reflection\ObjectBuilder;
 use KonradMichalik\Typo3Outbound\Cache\PageCacheTagReporter;
 use KonradMichalik\Typo3Outbound\Context\RequestContext;
 use PHPUnit\Framework\Attributes\{CoversClass, DataProvider, Test};
 use PHPUnit\Framework\TestCase;
-use ReflectionClass;
 use TYPO3\CMS\Core\Cache\{CacheDataCollector, CacheTag};
-use TYPO3\CMS\Core\Http\ServerRequest;
 use TYPO3\CMS\Core\Site\SiteFinder;
 
 /**
@@ -36,8 +36,8 @@ final class PageCacheTagReporterTest extends TestCase
     public function tagsAndLifetimeReachTheFrontendCacheCollector(): void
     {
         $collector = new CacheDataCollector();
-        $context = new RequestContext((new ReflectionClass(SiteFinder::class))->newInstanceWithoutConstructor());
-        $context->setRequest((new ServerRequest('https://localhost/', 'GET', 'php://memory'))->withAttribute('frontend.cache.collector', $collector));
+        $context = new RequestContext(ObjectBuilder::withoutConstructor(SiteFinder::class)->build());
+        $context->setRequest(Requests::get('https://localhost/')->withAttribute('frontend.cache.collector', $collector)->build());
 
         (new PageCacheTagReporter($context))->report(['outbound_petstore', 'petstore_pet_10'], 60);
 
@@ -49,8 +49,8 @@ final class PageCacheTagReporterTest extends TestCase
     #[DataProvider('globalRequestWithCollector')]
     public function aCollectorAddedLaterIsFoundThroughTheGlobalRequest(CacheDataCollector $collector, WithGlobal $globalRequest): void
     {
-        $context = new RequestContext((new ReflectionClass(SiteFinder::class))->newInstanceWithoutConstructor());
-        $context->setRequest(new ServerRequest('https://localhost/', 'GET', 'php://memory'));
+        $context = new RequestContext(ObjectBuilder::withoutConstructor(SiteFinder::class)->build());
+        $context->setRequest(Requests::get('https://localhost/')->build());
 
         (new PageCacheTagReporter($context))->report(['outbound_petstore'], 30);
 
@@ -58,12 +58,12 @@ final class PageCacheTagReporterTest extends TestCase
     }
 
     #[Test]
-    #[WithGlobal('TYPO3_REQUEST', new ServerRequest('https://localhost/', 'GET', 'php://memory'))]
-    public function aGlobalRequestWithoutCollectorFallsBackToTheContextRequest(): void
+    #[DataProvider('globalRequestWithoutCollector')]
+    public function aGlobalRequestWithoutCollectorFallsBackToTheContextRequest(WithGlobal $globalRequest): void
     {
         $collector = new CacheDataCollector();
-        $context = new RequestContext((new ReflectionClass(SiteFinder::class))->newInstanceWithoutConstructor());
-        $context->setRequest((new ServerRequest('https://localhost/', 'GET', 'php://memory'))->withAttribute('frontend.cache.collector', $collector));
+        $context = new RequestContext(ObjectBuilder::withoutConstructor(SiteFinder::class)->build());
+        $context->setRequest(Requests::get('https://localhost/')->withAttribute('frontend.cache.collector', $collector)->build());
 
         (new PageCacheTagReporter($context))->report(['outbound_petstore'], 30);
 
@@ -73,15 +73,23 @@ final class PageCacheTagReporterTest extends TestCase
     #[Test]
     public function anAttributeThatIsNoCollectorIsIgnored(): void
     {
-        $context = new RequestContext((new ReflectionClass(SiteFinder::class))->newInstanceWithoutConstructor());
-        $context->setRequest((new ServerRequest('https://localhost/', 'GET', 'php://memory'))->withAttribute('frontend.cache.collector', 'not-a-collector'));
+        $context = new RequestContext(ObjectBuilder::withoutConstructor(SiteFinder::class)->build());
+        $context->setRequest(Requests::get('https://localhost/')->withAttribute('frontend.cache.collector', 'not-a-collector')->build());
         $this->expectNotToPerformAssertions();
 
         (new PageCacheTagReporter($context))->report(['outbound_petstore'], 60);
     }
 
     /**
-     * Attribute arguments cannot call withAttribute(), so the request is built here.
+     * @return iterable<string, array{WithGlobal}>
+     */
+    public static function globalRequestWithoutCollector(): iterable
+    {
+        yield 'global request without collector' => [new WithGlobal('TYPO3_REQUEST', Requests::get('https://localhost/')->build())];
+    }
+
+    /**
+     * Attribute arguments cannot call the request builder, so the request is built here.
      *
      * @return iterable<string, array{CacheDataCollector, WithGlobal}>
      */
@@ -89,6 +97,6 @@ final class PageCacheTagReporterTest extends TestCase
     {
         $collector = new CacheDataCollector();
 
-        yield 'collector on the global request' => [$collector, new WithGlobal('TYPO3_REQUEST', (new ServerRequest('https://localhost/', 'GET', 'php://memory'))->withAttribute('frontend.cache.collector', $collector))];
+        yield 'collector on the global request' => [$collector, new WithGlobal('TYPO3_REQUEST', Requests::get('https://localhost/')->withAttribute('frontend.cache.collector', $collector)->build())];
     }
 }
