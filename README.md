@@ -30,7 +30,7 @@ The goal is to replace the hand-written service wrapper per API: you declare wha
 - [**Pages keep rendering when an API fails**](https://github.com/konradmichalik/php-outbound/blob/main/docs/usage/features.md#timeouts-and-retries): short timeouts, safe retries, a circuit breaker and, if you allow it, stale data to bridge an outage
 - [**Secure by default**](https://github.com/konradmichalik/php-outbound/blob/main/docs/background.md#security-model): HTTPS only, allowed hosts, private networks blocked, secrets from the environment and redacted logs
 - [**Made for TYPO3**](docs/README.md): per-site credentials from site settings, the caching framework and console commands to inspect and call every endpoint
-- [**Quick start from OpenAPI**](docs/reference.md#outboundgenerate): interfaces and DTOs generated from an OpenAPI document or a sample response
+- **Quick start from OpenAPI**: interfaces and DTOs generated from an OpenAPI document ([`outbound:generate`](docs/reference.md#outboundgenerate)) or a sample response ([`outbound:make:dto`](docs/reference.md#outboundmakedto))
 - [**Tests without network**](docs/usage.md#test-with-mocks): mocks by endpoint instead of URL, in unit and functional tests
 
 ## 🔥 Installation

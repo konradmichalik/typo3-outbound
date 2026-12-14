@@ -30,7 +30,7 @@ $contact = $this->requestContext->withSite('main', fn () => $this->contacts->fin
 
 `MockTransport` answers by endpoint and arguments, never by URL; unexpected calls fail.
 
-In functional tests, `OutboundTestTrait` routes all outbound calls to a `MockTransport`, including those of frontend subrequests:
+In functional tests, `OutboundTestTrait` routes outbound calls to a `MockTransport`, including those of frontend subrequests, once the test calls `mockEndpoint()`. Call it before any code that can call an API, including test setup:
 
 ```php
 final class ContactControllerTest extends FunctionalTestCase
