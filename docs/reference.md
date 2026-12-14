@@ -11,6 +11,7 @@ The console commands the extension registers in TYPO3. Attributes and authentica
 | [`outbound:cache:flush`](#outboundcacheflush) | Flush the cached responses of a connection and the pages that rendered its data |
 | [`outbound:make:dto`](#outboundmakedto) | Generate DTO scaffolds from a sample response |
 | [`outbound:generate`](#outboundgenerate) | Generate interfaces and DTOs from an OpenAPI document |
+| [`outbound:spec:check`](#outboundspeccheck) | Compare a connection with its OpenAPI document and report drift; exit code 1 on findings of the `--fail-on` level |
 
 Each command explains its arguments, examples and exit codes with `--help`, e.g. `vendor/bin/typo3 outbound:call --help`.
 
@@ -127,5 +128,13 @@ vendor/bin/typo3 outbound:make:dto <class> --from=sample.json --namespace=... --
 Generate interfaces and DTOs from an OpenAPI document. Arguments and options: [core reference](https://github.com/konradmichalik/php-outbound/blob/main/docs/reference/commands.md#outboundgenerate).
 
 ```bash
-vendor/bin/typo3 outbound:generate --from=openapi.yaml --name=X --namespace=... --output=...
+vendor/bin/typo3 outbound:generate --from=openapi.yaml|https://... --name=X --namespace=... --output=...
+```
+
+## `outbound:spec:check`
+
+Compare the interfaces of one connection with an OpenAPI 3 document and report where they drift apart. Arguments and options: [core reference](https://github.com/konradmichalik/php-outbound/blob/main/docs/reference/commands.md#outboundspeccheck).
+
+```bash
+vendor/bin/typo3 outbound:spec:check <connection> --spec=openapi.yaml|https://... [--fail-on=breaking|warning|info] [--format=text|json|github|checkstyle]
 ```

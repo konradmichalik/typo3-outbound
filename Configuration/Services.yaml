@@ -87,3 +87,5 @@ services:
     tags: [{ name: console.command, command: 'outbound:make:dto', description: 'Generate DTO scaffolds from a sample response' }]
   KonradMichalik\Outbound\Command\GenerateCommand:
     tags: [{ name: console.command, command: 'outbound:generate', description: 'Generate interfaces and DTOs from an OpenAPI document' }]
+  KonradMichalik\Outbound\Command\SpecCheckCommand:
+    tags: [{ name: console.command, command: 'outbound:spec:check', description: 'Compare a connection with its OpenAPI document and report drift' }]
