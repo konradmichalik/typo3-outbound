@@ -1,3 +1,6 @@
+# Shows the Admin Panel to backend users whose user TSconfig enables it, see Configuration/user.tsconfig.
+config.admPanel = 1
+
 # Renders the Petstore plugin as the whole page body, for quick manual testing.
 page = PAGE
 page {

@@ -45,6 +45,8 @@ ddev install all              # TYPO3 13 and 14 under .Build/<version>
 ddev 14 typo3 outbound:debug  # TYPO3 CLI in one instance
 ```
 
+The instances include EXT:adminpanel (`ADDITIONAL_PACKAGES` in `.ddev/.setup/project.sh`); the Petstore fixture enables it for every backend user (`Configuration/user.tsconfig`, `config.admPanel` in its site set). Log in, open a frontend page and read the calls under Debug > Outbound calls.
+
 Quality tools live in `Tests/CGL/`, invoked via `ddev composer cgl` (lint including language files and EditorConfig for the whole repository, fix, sca, analyze, migration). Exceptions go below the marked line in `Tests/CGL/phpstan.neon` with a comment, the baseline is a last resort. PHPStan runs on level max; `Tests/CGL/phpstan-baseline.neon` holds the assignment by reference in `Configuration.php`, which is follow-up work. `composer cgl sca` also runs the dead code detector with the TYPO3 entry points of `konradmichalik/phpstan-typo3-dead-code`; it needs `--autoload-file=../../vendor/autoload.php`, which the script already passes.
 
 ## Testing
