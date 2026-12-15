@@ -1223,16 +1223,16 @@
         },
         {
             "name": "konradmichalik/php-outbound",
-            "version": "0.5.0",
+            "version": "0.5.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/konradmichalik/php-outbound.git",
-                "reference": "fd304bd3078de83299850ff47f9c8cb556a2a5b7"
+                "reference": "4db7075a100b7cedec28d660e952ee956387e35a"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/konradmichalik/php-outbound/zipball/fd304bd3078de83299850ff47f9c8cb556a2a5b7",
-                "reference": "fd304bd3078de83299850ff47f9c8cb556a2a5b7",
+                "url": "https://api.github.com/repos/konradmichalik/php-outbound/zipball/4db7075a100b7cedec28d660e952ee956387e35a",
+                "reference": "4db7075a100b7cedec28d660e952ee956387e35a",
                 "shasum": ""
             },
             "require": {
@@ -1312,7 +1312,7 @@
                 "issues": "https://github.com/konradmichalik/php-outbound/issues",
                 "source": "https://github.com/konradmichalik/php-outbound"
             },
-            "time": "2026-12-14T13:48:04+00:00"
+            "time": "2026-12-15T09:28:09+00:00"
         },
         {
             "name": "lolli42/finediff",
