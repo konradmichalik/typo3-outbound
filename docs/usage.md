@@ -28,9 +28,9 @@ $contact = $this->requestContext->withSite('main', fn () => $this->contacts->fin
 
 ## Inspect calls in the Admin Panel
 
-With [EXT:adminpanel](https://docs.typo3.org/c/typo3/cms-adminpanel/main/en-us/) installed, **Debug > Outbound calls** lists every API call made while rendering the current request (none when the page comes from the page cache): endpoint, method and URL, status, duration, retries, cache outcome and error, cache hits included.
+With [EXT:adminpanel](https://docs.typo3.org/c/typo3/cms-adminpanel/main/en-us/) installed, **Debug > Outbound calls** lists every API call made during the current request: endpoint, method and URL, status, duration, retries, cache outcome and error, cache hits included. Content from the page cache made its calls when it was cached and does not show up; uncached parts such as `USER_INT` plugins do.
 
-Calls are recorded in the Development context only and kept until the Admin Panel stores them at the end of the request; nothing is logged or written elsewhere. The URL comes from the core with credentials and sensitive query keys masked, other path and query values are shown as sent, and so are error messages, which can contain personal data. The record fields are documented in the core: [CallObserver](https://github.com/konradmichalik/php-outbound/blob/main/docs/extending.md#callobserver).
+Calls are recorded in the Development context only and handed to the panel when it renders; with the panel closed they are not shown. Nothing is logged or written elsewhere. The URL comes from the core with the userinfo and sensitive query keys masked, other path and query values are shown as sent, and so are error messages, which can contain personal data. A password with an unencoded `@` stays partly visible, encode it as `%40`. The record fields are documented in the core: [CallObserver](https://github.com/konradmichalik/php-outbound/blob/main/docs/extending.md#callobserver).
 
 ## Test with mocks
 
