@@ -12,10 +12,12 @@ declare(strict_types=1);
  */
 
 use KonradMichalik\Outbound\DependencyInjection\OutboundCompilerPass;
+use KonradMichalik\Outbound\Observer\CallObserver;
 use KonradMichalik\Outbound\Outbound;
 use KonradMichalik\Outbound\Testing\SwitchableTransport;
 use KonradMichalik\Outbound\Transport\Transport;
 use KonradMichalik\Typo3Outbound\AdminPanel\OutboundCalls;
+use KonradMichalik\Typo3Outbound\Observer\CallCollector;
 use Symfony\Component\DependencyInjection\{ContainerBuilder, Reference};
 use Symfony\Component\DependencyInjection\Loader\Configurator\ContainerConfigurator;
 use TYPO3\CMS\Adminpanel\ModuleApi\AbstractSubModule;
@@ -63,8 +65,10 @@ return static function (ContainerConfigurator $configurator, ContainerBuilder $c
         $configurator->services()->set(SwitchableTransport::class)->decorate(Transport::class)->args([new Reference('.inner')]);
     }
 
-    // The Admin Panel creates its modules with makeInstance, so the module has to be public.
+    // The Admin Panel creates its modules with makeInstance, so the module has to be public. Only then
+    // the collector observes calls, otherwise it would keep records that nothing ever reads.
     if (class_exists(AbstractSubModule::class)) {
         $configurator->services()->set(OutboundCalls::class)->autowire()->public();
+        $configurator->services()->alias(CallObserver::class, CallCollector::class);
     }
 };

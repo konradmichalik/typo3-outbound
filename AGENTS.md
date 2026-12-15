@@ -22,7 +22,7 @@ TYPO3 extension `typo3_outbound` (`konradmichalik/typo3-outbound`): the TYPO3 in
   - `Transport/`: `SymfonyTransportFactory` (proxy from `TYPO3_CONF_VARS['HTTP']['proxy']`)
   - `Configuration/`: `Configuration` (cache registration), `SettingsFactory` (extension configuration)
   - `Middleware/RequestContextMiddleware`: hands the current request to `RequestContext`
-  - `Observer/CallCollector`: the `CallObserver`, keeps the calls of a web request in the Development context
+  - `Observer/CallCollector`: the `CallObserver` when `typo3/cms-adminpanel` is installed (aliased in `Services.php`), keeps the calls of a web request in the Development context
   - `AdminPanel/OutboundCalls`: Admin Panel submodule below Debug that lists them; registered in `Services.php` only when `typo3/cms-adminpanel` (suggested) is installed
 - `Configuration/Services.php`: registers the core services (its location comes from the autoloader, because it differs between Composer and the vendor bundle of classic mode) and the compiler pass; loaded before `Services.yaml`, whose explicit definitions override
 - `Configuration/Services.yaml`: wiring of the TYPO3 adapters, caches and console commands
