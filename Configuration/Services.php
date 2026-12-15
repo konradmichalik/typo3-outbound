@@ -15,8 +15,10 @@ use KonradMichalik\Outbound\DependencyInjection\OutboundCompilerPass;
 use KonradMichalik\Outbound\Outbound;
 use KonradMichalik\Outbound\Testing\SwitchableTransport;
 use KonradMichalik\Outbound\Transport\Transport;
+use KonradMichalik\Typo3Outbound\AdminPanel\OutboundCalls;
 use Symfony\Component\DependencyInjection\{ContainerBuilder, Reference};
 use Symfony\Component\DependencyInjection\Loader\Configurator\ContainerConfigurator;
+use TYPO3\CMS\Adminpanel\ModuleApi\AbstractSubModule;
 use TYPO3\CMS\Core\Core\Environment;
 
 return static function (ContainerConfigurator $configurator, ContainerBuilder $containerBuilder): void {
@@ -59,5 +61,10 @@ return static function (ContainerConfigurator $configurator, ContainerBuilder $c
     // Lets OutboundTestTrait reach frontend subrequests, which boot their own container.
     if (Environment::getContext()->isTesting()) {
         $configurator->services()->set(SwitchableTransport::class)->decorate(Transport::class)->args([new Reference('.inner')]);
+    }
+
+    // The Admin Panel creates its modules with makeInstance, so the module has to be public.
+    if (class_exists(AbstractSubModule::class)) {
+        $configurator->services()->set(OutboundCalls::class)->autowire()->public();
     }
 };

@@ -6,6 +6,33 @@
 			<trans-unit id="extension.title" resname="extension.title">
 				<source>Outbound</source>
 			</trans-unit>
+			<trans-unit id="adminpanel.label" resname="adminpanel.label">
+				<source>Outbound calls</source>
+			</trans-unit>
+			<trans-unit id="adminpanel.endpoint" resname="adminpanel.endpoint">
+				<source>Endpoint</source>
+			</trans-unit>
+			<trans-unit id="adminpanel.request" resname="adminpanel.request">
+				<source>Request</source>
+			</trans-unit>
+			<trans-unit id="adminpanel.status" resname="adminpanel.status">
+				<source>Status</source>
+			</trans-unit>
+			<trans-unit id="adminpanel.duration" resname="adminpanel.duration">
+				<source>Duration</source>
+			</trans-unit>
+			<trans-unit id="adminpanel.retries" resname="adminpanel.retries">
+				<source>Retries</source>
+			</trans-unit>
+			<trans-unit id="adminpanel.cache" resname="adminpanel.cache">
+				<source>Cache</source>
+			</trans-unit>
+			<trans-unit id="adminpanel.error" resname="adminpanel.error">
+				<source>Error</source>
+			</trans-unit>
+			<trans-unit id="adminpanel.empty" resname="adminpanel.empty">
+				<source>No API calls in this request. Calls are recorded in the Development context only.</source>
+			</trans-unit>
 		</body>
 	</file>
 </xliff>

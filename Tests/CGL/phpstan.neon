@@ -46,3 +46,8 @@ parameters:
 				- shipmonk.deadEnumCase
 				- disallowed.variable
 			path: ../../Tests/Functional/Fixtures/Extensions/outbound_petstore/*
+		# TYPO3_CONF_VARS has no type, so every offset written while registering caches and modules is on mixed.
+		-
+			identifier: offsetAccess.nonOffsetAccessible
+			count: 12
+			path: ../../Classes/Configuration/Configuration.php

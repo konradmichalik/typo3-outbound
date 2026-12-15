@@ -22,6 +22,8 @@ TYPO3 extension `typo3_outbound` (`konradmichalik/typo3-outbound`): the TYPO3 in
   - `Transport/`: `SymfonyTransportFactory` (proxy from `TYPO3_CONF_VARS['HTTP']['proxy']`)
   - `Configuration/`: `Configuration` (cache registration), `SettingsFactory` (extension configuration)
   - `Middleware/RequestContextMiddleware`: hands the current request to `RequestContext`
+  - `Observer/CallCollector`: the `CallObserver`, keeps the calls of a web request in the Development context
+  - `AdminPanel/OutboundCalls`: Admin Panel submodule below Debug that lists them; registered in `Services.php` only when `typo3/cms-adminpanel` (suggested) is installed
 - `Configuration/Services.php`: registers the core services (its location comes from the autoloader, because it differs between Composer and the vendor bundle of classic mode) and the compiler pass; loaded before `Services.yaml`, whose explicit definitions override
 - `Configuration/Services.yaml`: wiring of the TYPO3 adapters, caches and console commands
 - `Tests/Functional/Fixtures/Extensions/outbound_petstore/`: self-contained fixture extension: Petstore interfaces (`KonradMichalik\OutboundPetstore\Api`), DTOs, responses, mock transport and an Extbase plugin as TYPO3 frontend; installed as sitepackage by DDEV. `Api`, `Dto`, `Transport` and `Resources/Private/Responses` are a derived copy of `tests/src/Fixtures/Petstore` in the core, because `Tests/` is not part of the Composer dist
@@ -43,7 +45,7 @@ ddev install all              # TYPO3 13 and 14 under .Build/<version>
 ddev 14 typo3 outbound:debug  # TYPO3 CLI in one instance
 ```
 
-Quality tools live in `Tests/CGL/`, invoked via `ddev composer cgl` (lint including language files and EditorConfig for the whole repository, fix, sca, analyze, migration). Exceptions go below the marked line in `Tests/CGL/phpstan.neon` with a comment, the baseline is a last resort. PHPStan runs on level max; `Tests/CGL/phpstan-baseline.neon` holds the cognitive complexity findings of `Configuration.php`, plus direct `$GLOBALS` assignments in `ConfigurationTest` and `PageCacheTagReporterTest` and one redundant `assertInstanceOf` in `SymfonyTransportFactoryTest`, which are follow-up work. `composer cgl sca` also runs the dead code detector with the TYPO3 entry points of `konradmichalik/phpstan-typo3-dead-code`; it needs `--autoload-file=../../vendor/autoload.php`, which the script already passes.
+Quality tools live in `Tests/CGL/`, invoked via `ddev composer cgl` (lint including language files and EditorConfig for the whole repository, fix, sca, analyze, migration). Exceptions go below the marked line in `Tests/CGL/phpstan.neon` with a comment, the baseline is a last resort. PHPStan runs on level max; `Tests/CGL/phpstan-baseline.neon` holds the assignment by reference in `Configuration.php`, which is follow-up work. `composer cgl sca` also runs the dead code detector with the TYPO3 entry points of `konradmichalik/phpstan-typo3-dead-code`; it needs `--autoload-file=../../vendor/autoload.php`, which the script already passes.
 
 ## Testing
 

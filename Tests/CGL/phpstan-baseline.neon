@@ -5,39 +5,3 @@ parameters:
 			identifier: ergebnis.noAssignByReference
 			count: 1
 			path: ../../Classes/Configuration/Configuration.php
-
-		-
-			message: '#^Cannot access offset ''SYS'' on mixed\.$#'
-			identifier: offsetAccess.nonOffsetAccessible
-			count: 1
-			path: ../../Classes/Configuration/Configuration.php
-
-		-
-			message: '#^Cannot access offset ''cacheConfigurations'' on mixed\.$#'
-			identifier: offsetAccess.nonOffsetAccessible
-			count: 1
-			path: ../../Classes/Configuration/Configuration.php
-
-		-
-			message: '#^Cannot access offset ''caching'' on mixed\.$#'
-			identifier: offsetAccess.nonOffsetAccessible
-			count: 1
-			path: ../../Classes/Configuration/Configuration.php
-
-		-
-			message: '#^Cannot access offset ''outbound'' on mixed\.$#'
-			identifier: offsetAccess.nonOffsetAccessible
-			count: 1
-			path: ../../Classes/Configuration/Configuration.php
-
-		-
-			message: '#^Cannot access offset ''outbound_proxies'' on mixed\.$#'
-			identifier: offsetAccess.nonOffsetAccessible
-			count: 1
-			path: ../../Classes/Configuration/Configuration.php
-
-		-
-			message: '#^Cannot access offset ''outbound_state'' on mixed\.$#'
-			identifier: offsetAccess.nonOffsetAccessible
-			count: 1
-			path: ../../Classes/Configuration/Configuration.php

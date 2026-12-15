@@ -1,6 +1,6 @@
 # Usage
 
-Tasks for running php-outbound in TYPO3: registering API interfaces, calling them outside a request, testing and replacing an existing service wrapper. Declaring endpoints and their behaviour is documented in the core: [Defining endpoints](https://github.com/konradmichalik/php-outbound/blob/main/docs/usage/endpoints.md) and [Features](https://github.com/konradmichalik/php-outbound/blob/main/docs/usage/features.md).
+Tasks for running php-outbound in TYPO3: registering API interfaces, calling them outside a request, inspecting calls in the Admin Panel, testing and replacing an existing service wrapper. Declaring endpoints and their behaviour is documented in the core: [Defining endpoints](https://github.com/konradmichalik/php-outbound/blob/main/docs/usage/endpoints.md) and [Features](https://github.com/konradmichalik/php-outbound/blob/main/docs/usage/features.md).
 
 ## Register API interfaces
 
@@ -25,6 +25,12 @@ CLI, Scheduler and Messenger have no current site. Select one with `--scope=main
 ```php
 $contact = $this->requestContext->withSite('main', fn () => $this->contacts->find(42));
 ```
+
+## Inspect calls in the Admin Panel
+
+With [EXT:adminpanel](https://docs.typo3.org/c/typo3/cms-adminpanel/main/en-us/) installed, **Debug > Outbound calls** lists every API call made while rendering the current request (none when the page comes from the page cache): endpoint, method and URL, status, duration, retries, cache outcome and error, cache hits included.
+
+Calls are recorded in the Development context only and kept until the Admin Panel stores them at the end of the request; nothing is logged or written elsewhere. The URL comes from the core with credentials and sensitive query keys masked, other path and query values are shown as sent. The record fields are documented in the core: [CallObserver](https://github.com/konradmichalik/php-outbound/blob/main/docs/extending.md#callobserver).
 
 ## Test with mocks
 
