@@ -14,6 +14,7 @@ declare(strict_types=1);
 namespace KonradMichalik\Typo3Outbound\Tests\Unit;
 
 use KonradMichalik\Ttt\Attribute\{WithGlobal, WithTypo3ConfVars};
+use KonradMichalik\Typo3Outbound\AdminPanel\OutboundCalls;
 use KonradMichalik\Typo3Outbound\Configuration\Configuration;
 use PHPUnit\Framework\Attributes\{CoversClass, DataProvider, Test};
 use PHPUnit\Framework\TestCase;
@@ -50,6 +51,23 @@ final class ConfigurationTest extends TestCase
         self::assertSame(['backend' => 'ProjectBackend'], $this->registeredCaches()[$identifier]);
     }
 
+    #[Test]
+    public function theAdminPanelSubmoduleIsRegisteredBelowDebug(): void
+    {
+        Configuration::registerAdminPanelModule();
+
+        self::assertSame(['module' => OutboundCalls::class], $this->adminPanelModules()['debug']['submodules']['outbound']);
+    }
+
+    #[Test]
+    #[WithTypo3ConfVars(['EXTCONF' => ['adminpanel' => ['modules' => ['debug' => ['submodules' => ['outbound' => ['module' => 'ProjectModule']]]]]]])]
+    public function anAdminPanelSubmoduleConfiguredByTheProjectIsNotOverwritten(): void
+    {
+        Configuration::registerAdminPanelModule();
+
+        self::assertSame(['module' => 'ProjectModule'], $this->adminPanelModules()['debug']['submodules']['outbound']);
+    }
+
     /**
      * @return iterable<string, array{string, WithTypo3ConfVars}>
      */
@@ -69,5 +87,16 @@ final class ConfigurationTest extends TestCase
         $confVars = $GLOBALS['TYPO3_CONF_VARS'];
 
         return $confVars['SYS']['caching']['cacheConfigurations'];
+    }
+
+    /**
+     * @return array{debug: array{submodules: array<string, array<string, string>>}}
+     */
+    private function adminPanelModules(): array
+    {
+        /** @var array{EXTCONF: array{adminpanel: array{modules: array{debug: array{submodules: array<string, array<string, string>>}}}}} $confVars */
+        $confVars = $GLOBALS['TYPO3_CONF_VARS'];
+
+        return $confVars['EXTCONF']['adminpanel']['modules'];
     }
 }

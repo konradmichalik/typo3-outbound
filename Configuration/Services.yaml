@@ -8,6 +8,8 @@ services:
     resource: '../Classes/*'
     exclude:
       - '../Classes/{Configuration/Configuration,Mapping/ValinorCacheFactory,Transport/SymfonyTransportFactory}.php'
+      # Registered in Services.php, only when EXT:adminpanel is installed.
+      - '../Classes/AdminPanel/*'
 
   # Arguments are injected at container compile time by OutboundCompilerPass.
   KonradMichalik\Outbound\Metadata\Registry:
@@ -32,6 +34,7 @@ services:
   KonradMichalik\Outbound\Cache\CacheTagReporter: '@KonradMichalik\Typo3Outbound\Cache\PageCacheTagReporter'
   KonradMichalik\Outbound\Cache\CacheInvalidator: '@KonradMichalik\Typo3Outbound\Cache\CacheManagerInvalidator'
   KonradMichalik\Outbound\Cache\CacheLock: '@KonradMichalik\Typo3Outbound\Cache\LockFactoryCacheLock'
+  KonradMichalik\Outbound\Observer\CallObserver: '@KonradMichalik\Typo3Outbound\Observer\CallCollector'
 
   KonradMichalik\Outbound\Transport\SymfonyTransport:
     factory: ['KonradMichalik\Typo3Outbound\Transport\SymfonyTransportFactory', 'create']

@@ -35,6 +35,8 @@ $configuration
         $rootPath.'/Tests/CGL',
         $rootPath.'/Tests/Functional/Fixtures',
     ])
+    // Optional: the Admin Panel submodule is registered only when EXT:adminpanel is installed (suggest).
+    ->ignoreErrorsOnPackage('typo3/cms-adminpanel', [ErrorType::DEV_DEPENDENCY_IN_PROD])
 ;
 
 // A freshly generated extension has no classes yet, so nothing in production code uses the core.

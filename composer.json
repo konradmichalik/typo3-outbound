@@ -44,6 +44,7 @@
 		"phpunit/phpunit": "^11.0 || ^12.0 || ^13.0",
 		"psr/container": "^2.0",
 		"symfony/config": "^7.4",
+		"typo3/cms-adminpanel": "^13.4 || ^14.0",
 		"typo3/cms-base-distribution": "^13.4 || ^14.0",
 		"typo3/cms-extbase": "^13.4 || ^14.0",
 		"typo3/cms-fluid": "^13.4 || ^14.0",
@@ -52,7 +53,8 @@
 		"typo3/testing-framework": "^9.5 || ^10.0"
 	},
 	"suggest": {
-		"phpunit/phpunit": "Required for OutboundTestTrait."
+		"phpunit/phpunit": "Required for OutboundTestTrait.",
+		"typo3/cms-adminpanel": "Lists the API calls of a request in the Admin Panel (Development context)."
 	},
 	"autoload": {
 		"psr-4": {

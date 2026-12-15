@@ -1,0 +1,39 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
+
+<f:if condition="{calls}">
+    <f:then>
+        <div class="typo3-adminPanel-table-overflow">
+            <table class="typo3-adminPanel-table typo3-adminPanel-table-debug">
+                <thead>
+                    <tr>
+                        <th scope="col"><f:translate key="LLL:EXT:typo3_outbound/Resources/Private/Language/locallang.xlf:adminpanel.endpoint" languageKey="{languageKey}"/></th>
+                        <th scope="col"><f:translate key="LLL:EXT:typo3_outbound/Resources/Private/Language/locallang.xlf:adminpanel.request" languageKey="{languageKey}"/></th>
+                        <th scope="col"><f:translate key="LLL:EXT:typo3_outbound/Resources/Private/Language/locallang.xlf:adminpanel.status" languageKey="{languageKey}"/></th>
+                        <th scope="col"><f:translate key="LLL:EXT:typo3_outbound/Resources/Private/Language/locallang.xlf:adminpanel.duration" languageKey="{languageKey}"/></th>
+                        <th scope="col"><f:translate key="LLL:EXT:typo3_outbound/Resources/Private/Language/locallang.xlf:adminpanel.retries" languageKey="{languageKey}"/></th>
+                        <th scope="col"><f:translate key="LLL:EXT:typo3_outbound/Resources/Private/Language/locallang.xlf:adminpanel.cache" languageKey="{languageKey}"/></th>
+                        <th scope="col"><f:translate key="LLL:EXT:typo3_outbound/Resources/Private/Language/locallang.xlf:adminpanel.error" languageKey="{languageKey}"/></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <f:for each="{calls}" as="call">
+                        <tr>
+                            <td>{call.connection}: {call.endpoint}</td>
+                            <td>{call.method} {call.url}</td>
+                            <td>{call.status}</td>
+                            <td>{call.duration} ms</td>
+                            <td>{call.retries}</td>
+                            <td>{call.cache}</td>
+                            <td>{call.error}</td>
+                        </tr>
+                    </f:for>
+                </tbody>
+            </table>
+        </div>
+    </f:then>
+    <f:else>
+        <p><f:translate key="LLL:EXT:typo3_outbound/Resources/Private/Language/locallang.xlf:adminpanel.empty" languageKey="{languageKey}"/></p>
+    </f:else>
+</f:if>
+
+</html>
