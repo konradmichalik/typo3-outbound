@@ -47,7 +47,7 @@ parameters:
 				- disallowed.variable
 			path: ../../Tests/Functional/Fixtures/Extensions/outbound_petstore/*
 		# TYPO3_CONF_VARS has no type, so every offset written while registering caches and modules is on mixed.
+		# No count: it would have to change with every cache or module that is registered.
 		-
 			identifier: offsetAccess.nonOffsetAccessible
-			count: 12
 			path: ../../Classes/Configuration/Configuration.php
