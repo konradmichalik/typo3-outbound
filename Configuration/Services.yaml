@@ -34,7 +34,6 @@ services:
   KonradMichalik\Outbound\Cache\CacheTagReporter: '@KonradMichalik\Typo3Outbound\Cache\PageCacheTagReporter'
   KonradMichalik\Outbound\Cache\CacheInvalidator: '@KonradMichalik\Typo3Outbound\Cache\CacheManagerInvalidator'
   KonradMichalik\Outbound\Cache\CacheLock: '@KonradMichalik\Typo3Outbound\Cache\LockFactoryCacheLock'
-  KonradMichalik\Outbound\Observer\CallObserver: '@KonradMichalik\Typo3Outbound\Observer\CallCollector'
 
   KonradMichalik\Outbound\Transport\SymfonyTransport:
     factory: ['KonradMichalik\Typo3Outbound\Transport\SymfonyTransportFactory', 'create']

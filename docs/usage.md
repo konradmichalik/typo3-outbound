@@ -30,7 +30,7 @@ $contact = $this->requestContext->withSite('main', fn () => $this->contacts->fin
 
 With [EXT:adminpanel](https://docs.typo3.org/c/typo3/cms-adminpanel/main/en-us/) installed, **Debug > Outbound calls** lists every API call made while rendering the current request (none when the page comes from the page cache): endpoint, method and URL, status, duration, retries, cache outcome and error, cache hits included.
 
-Calls are recorded in the Development context only and kept until the Admin Panel stores them at the end of the request; nothing is logged or written elsewhere. The URL comes from the core with credentials and sensitive query keys masked, other path and query values are shown as sent. The record fields are documented in the core: [CallObserver](https://github.com/konradmichalik/php-outbound/blob/main/docs/extending.md#callobserver).
+Calls are recorded in the Development context only and kept until the Admin Panel stores them at the end of the request; nothing is logged or written elsewhere. The URL comes from the core with credentials and sensitive query keys masked, other path and query values are shown as sent, and so are error messages, which can contain personal data. The record fields are documented in the core: [CallObserver](https://github.com/konradmichalik/php-outbound/blob/main/docs/extending.md#callobserver).
 
 ## Test with mocks
 
