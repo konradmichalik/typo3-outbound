@@ -11,3 +11,8 @@ SITEPACKAGE_PACKAGES=(
 FIXTURE_EXTENSION_DIRS=(
     'Tests/Functional/Fixtures/Extensions'
 )
+
+# The Admin Panel lists the outbound calls of a request (Debug > Outbound calls).
+ADDITIONAL_PACKAGES=(
+    'typo3/cms-adminpanel:^$VERSION'
+)

@@ -1,0 +1,2 @@
+# Enables the Admin Panel with all modules for every backend user of the DDEV instances.
+admPanel.enable.all = 1
