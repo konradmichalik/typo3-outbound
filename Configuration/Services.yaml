@@ -37,6 +37,8 @@ services:
 
   KonradMichalik\Outbound\Transport\SymfonyTransport:
     factory: ['KonradMichalik\Typo3Outbound\Transport\SymfonyTransportFactory', 'create']
+    arguments:
+      - '@TYPO3\CMS\Core\Log\LogManager'
   KonradMichalik\Outbound\Transport\Transport: '@KonradMichalik\Outbound\Transport\SymfonyTransport'
 
   KonradMichalik\Outbound\Runtime\Settings:
