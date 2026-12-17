@@ -131,6 +131,8 @@ Generate interfaces and DTOs from an OpenAPI document. Arguments and options: [c
 vendor/bin/typo3 outbound:spec:generate <name> --spec=openapi.yaml|https://... --namespace=... --output=...
 ```
 
+`--diff` shows how existing files differ from what the generator would write. It needs `sebastian/diff`, typically as a dev dependency of the project (`composer require --dev sebastian/diff`). Without it the option ends with exit code 2 and names the package, every other option works. YAML documents are read with `symfony/yaml`, which TYPO3 requires itself. `outbound:spec:check` needs neither package.
+
 ## `outbound:spec:check`
 
 Compare the interfaces of one connection with an OpenAPI 3 document and report where they drift apart. Arguments and options: [core reference](https://github.com/konradmichalik/php-outbound/blob/main/docs/reference/spec-check.md).

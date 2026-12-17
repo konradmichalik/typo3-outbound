@@ -13,6 +13,7 @@ What changes in the extension itself:
 | `outbound:generate --from=<spec> --name=<name>` | `outbound:spec:generate <name> --spec=<spec>` |
 | `outbound:make:dto --from=<json>`, `--camel` | `outbound:make:dto --sample=<json>`, `--key-case=camel` |
 | `symfony/rate-limiter` required, rate limit kept by the extension | not required, the local rate limit lives in the `outbound_state` cache |
+| `sebastian/diff` bundled with the core | only needed for `outbound:spec:generate --diff`, require it in your project |
 
 The rate limit counters of the old version are not read anymore, so the first window after the update starts empty.
 
