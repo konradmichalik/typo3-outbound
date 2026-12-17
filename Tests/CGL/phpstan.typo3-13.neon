@@ -11,4 +11,3 @@ parameters:
 			paths:
 				- ../Unit/CacheResponseCacheTest.php
 				- ../Unit/CacheStateStoreTest.php
-				- ../Unit/RateLimiterStorageTest.php

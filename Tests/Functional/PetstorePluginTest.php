@@ -14,7 +14,7 @@ declare(strict_types=1);
 namespace KonradMichalik\Typo3Outbound\Tests\Functional;
 
 use KonradMichalik\Outbound\Testing\OutboundTestTrait;
-use KonradMichalik\OutboundPetstore\Api\{PetApi, StoreApi};
+use KonradMichalik\OutboundPetstore\Api\{PetApi, RateLimitedApi, StoreApi};
 use PHPUnit\Framework\Attributes\{CoversNothing, Test};
 use TYPO3\CMS\Core\Core\Environment;
 use TYPO3\CMS\Core\Utility\GeneralUtility;
@@ -91,5 +91,44 @@ final class PetstorePluginTest extends FunctionalTestCase
         $html = (string) $this->executeFrontendSubRequest(new InternalRequest('https://localhost/'))->getBody();
 
         self::assertStringContainsString('ApiUnavailable', $html);
+    }
+
+    #[Test]
+    public function theLocalRateLimitIsSharedBetweenRequests(): void
+    {
+        $this->mockEndpoint(RateLimitedApi::class, 'inventory')->respondWithFixture(self::RESPONSES.'/inventory.json');
+        $request = (new InternalRequest('https://localhost/'))->withQueryParameters([
+            'tx_outboundpetstore_pets[action]' => 'limited',
+            'tx_outboundpetstore_pets[controller]' => 'Pets',
+        ]);
+
+        // A web request fails on an exhausted limit, a CLI call would wait for the window to pass.
+        self::initializeEnvironment(cli: false);
+        try {
+            $first = (string) $this->executeFrontendSubRequest($request)->getBody();
+            $second = (string) $this->executeFrontendSubRequest($request)->getBody();
+        } finally {
+            self::initializeEnvironment(cli: true);
+        }
+
+        self::assertStringContainsString('available', $first);
+        self::assertStringNotContainsString('ApiRateLimited', $first);
+        self::assertStringContainsString('ApiRateLimited', $second);
+        $this->assertEndpointCalled(RateLimitedApi::class, 'inventory');
+    }
+
+    private static function initializeEnvironment(bool $cli): void
+    {
+        Environment::initialize(
+            Environment::getContext(),
+            $cli,
+            Environment::isComposerMode(),
+            Environment::getProjectPath(),
+            Environment::getPublicPath(),
+            Environment::getVarPath(),
+            Environment::getConfigPath(),
+            Environment::getCurrentScript(),
+            Environment::isWindows() ? 'WINDOWS' : 'UNIX',
+        );
     }
 }

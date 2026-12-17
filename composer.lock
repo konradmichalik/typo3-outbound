@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "3eaa61dcc41d27c58fcc9b44f3191525",
+    "content-hash": "541543f4bbffa9da6a8acbd4778dffb6",
     "packages": [
         {
             "name": "bacon/bacon-qr-code",
@@ -1239,16 +1239,16 @@
         },
         {
             "name": "konradmichalik/php-outbound",
-            "version": "0.6.1",
+            "version": "0.7.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/konradmichalik/php-outbound.git",
-                "reference": "eee29ab55182da9b04dac85927bf5cda38dbdd4d"
+                "reference": "76342bdfb314b13fd8fe137ad7f9b422db296618"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/konradmichalik/php-outbound/zipball/eee29ab55182da9b04dac85927bf5cda38dbdd4d",
-                "reference": "eee29ab55182da9b04dac85927bf5cda38dbdd4d",
+                "url": "https://api.github.com/repos/konradmichalik/php-outbound/zipball/76342bdfb314b13fd8fe137ad7f9b422db296618",
+                "reference": "76342bdfb314b13fd8fe137ad7f9b422db296618",
                 "shasum": ""
             },
             "require": {
@@ -1257,16 +1257,17 @@
                 "ext-tokenizer": "*",
                 "php": "~8.2.0 || ~8.3.0 || ~8.4.0 || ~8.5.0 || ~8.6.0",
                 "psr/log": "^2.0 || ^3.0",
-                "sebastian/diff": "^6.0 || ^7.0 || ^8.0 || ^9.0",
                 "symfony/console": "^7.4 || ^8.1",
-                "symfony/dependency-injection": "^7.4 || ^8.1",
                 "symfony/http-client": "^7.4.27 || ~8.1.15 || ^8.2.2",
                 "symfony/http-client-contracts": "^3.5",
-                "symfony/http-foundation": "^7.4.23 || ^8.1.11",
-                "symfony/mime": "^7.4 || ^8.1",
-                "symfony/rate-limiter": "^7.4.23 || ^8.1",
-                "symfony/service-contracts": "^3.5",
-                "symfony/yaml": "^7.4 || ^8.1"
+                "symfony/http-foundation": "^7.4.27 || ~8.1.15 || ^8.2.2",
+                "symfony/mime": "^7.4.27 || ~8.1.15 || ^8.2.2",
+                "symfony/service-contracts": "^3.5"
+            },
+            "conflict": {
+                "sebastian/diff": "<6.0",
+                "symfony/dependency-injection": "<7.4 || >=8.0 <8.1",
+                "symfony/yaml": "<7.4 || >=8.0 <8.1"
             },
             "require-dev": {
                 "armin/editorconfig-cli": "^2.0",
@@ -1281,15 +1282,21 @@
                 "phpunit/phpunit": "^11.5 || ^12.0",
                 "psr/container": "^2.0",
                 "rector/rector": "^2.0",
+                "sebastian/diff": "^6.0 || ^7.0 || ^8.0 || ^9.0",
                 "shipmonk/composer-dependency-analyser": "^1.8",
                 "spaze/phpstan-disallowed-calls": "^4.0",
                 "symfony/config": "^7.4 || ^8.1",
+                "symfony/dependency-injection": "^7.4 || ^8.1",
+                "symfony/yaml": "^7.4 || ^8.1",
                 "tomasvotruba/cognitive-complexity": "^1.0",
                 "tomasvotruba/type-coverage": "^2.5"
             },
             "suggest": {
                 "ext-posix": "Lets FileProxyStore verify that its proxy directory belongs to the current user.",
-                "phpunit/phpunit": "Required for OutboundTestTrait."
+                "phpunit/phpunit": "Required for OutboundTestTrait.",
+                "sebastian/diff": "Needed for outbound:generate --diff.",
+                "symfony/dependency-injection": "Required for OutboundCompilerPass and OutboundServices, which register interfaces in a Symfony container.",
+                "symfony/yaml": "Needed to read YAML OpenAPI specs."
             },
             "type": "library",
             "extra": {
@@ -1329,8 +1336,8 @@
                 "issues": "https://github.com/konradmichalik/php-outbound/issues",
                 "source": "https://github.com/konradmichalik/php-outbound"
             },
-            "time": "2026-12-17T11:57:40+00:00",
-            "published-time": "2026-12-17T11:58:59+00:00"
+            "time": "2026-12-17T13:07:02+00:00",
+            "published-time": "2026-12-17T13:08:43+00:00"
         },
         {
             "name": "lolli42/finediff",
@@ -1999,74 +2006,6 @@
             },
             "time": "2024-09-11T13:17:53+00:00",
             "published-time": "2024-09-11T13:21:14+00:00"
-        },
-        {
-            "name": "sebastian/diff",
-            "version": "6.0.2",
-            "source": {
-                "type": "git",
-                "url": "https://github.com/sebastianbergmann/diff.git",
-                "reference": "b4ccd857127db5d41a5b676f24b51371d76d8544"
-            },
-            "dist": {
-                "type": "zip",
-                "url": "https://api.github.com/repos/sebastianbergmann/diff/zipball/b4ccd857127db5d41a5b676f24b51371d76d8544",
-                "reference": "b4ccd857127db5d41a5b676f24b51371d76d8544",
-                "shasum": ""
-            },
-            "require": {
-                "php": ">=8.2"
-            },
-            "require-dev": {
-                "phpunit/phpunit": "^11.0",
-                "symfony/process": "^4.2 || ^5"
-            },
-            "type": "library",
-            "extra": {
-                "branch-alias": {
-                    "dev-main": "6.0-dev"
-                }
-            },
-            "autoload": {
-                "classmap": [
-                    "src/"
-                ]
-            },
-            "notification-url": "https://packagist.org/downloads/",
-            "license": [
-                "BSD-3-Clause"
-            ],
-            "authors": [
-                {
-                    "name": "Sebastian Bergmann",
-                    "email": "sebastian@phpunit.de"
-                },
-                {
-                    "name": "Kore Nordmann",
-                    "email": "mail@kore-nordmann.de"
-                }
-            ],
-            "description": "Diff implementation",
-            "homepage": "https://github.com/sebastianbergmann/diff",
-            "keywords": [
-                "diff",
-                "udiff",
-                "unidiff",
-                "unified diff"
-            ],
-            "support": {
-                "issues": "https://github.com/sebastianbergmann/diff/issues",
-                "security": "https://github.com/sebastianbergmann/diff/security/policy",
-                "source": "https://github.com/sebastianbergmann/diff/tree/6.0.2"
-            },
-            "funding": [
-                {
-                    "url": "https://github.com/sebastianbergmann",
-                    "type": "github"
-                }
-            ],
-            "time": "2024-07-03T04:53:05+00:00",
-            "published-time": "2024-07-03T04:53:18+00:00"
         },
         {
             "name": "symfony/cache",
@@ -8160,6 +8099,74 @@
                 }
             ],
             "time": "2024-07-03T04:49:50+00:00"
+        },
+        {
+            "name": "sebastian/diff",
+            "version": "6.0.2",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/sebastianbergmann/diff.git",
+                "reference": "b4ccd857127db5d41a5b676f24b51371d76d8544"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/sebastianbergmann/diff/zipball/b4ccd857127db5d41a5b676f24b51371d76d8544",
+                "reference": "b4ccd857127db5d41a5b676f24b51371d76d8544",
+                "shasum": ""
+            },
+            "require": {
+                "php": ">=8.2"
+            },
+            "require-dev": {
+                "phpunit/phpunit": "^11.0",
+                "symfony/process": "^4.2 || ^5"
+            },
+            "type": "library",
+            "extra": {
+                "branch-alias": {
+                    "dev-main": "6.0-dev"
+                }
+            },
+            "autoload": {
+                "classmap": [
+                    "src/"
+                ]
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "BSD-3-Clause"
+            ],
+            "authors": [
+                {
+                    "name": "Sebastian Bergmann",
+                    "email": "sebastian@phpunit.de"
+                },
+                {
+                    "name": "Kore Nordmann",
+                    "email": "mail@kore-nordmann.de"
+                }
+            ],
+            "description": "Diff implementation",
+            "homepage": "https://github.com/sebastianbergmann/diff",
+            "keywords": [
+                "diff",
+                "udiff",
+                "unidiff",
+                "unified diff"
+            ],
+            "support": {
+                "issues": "https://github.com/sebastianbergmann/diff/issues",
+                "security": "https://github.com/sebastianbergmann/diff/security/policy",
+                "source": "https://github.com/sebastianbergmann/diff/tree/6.0.2"
+            },
+            "funding": [
+                {
+                    "url": "https://github.com/sebastianbergmann",
+                    "type": "github"
+                }
+            ],
+            "time": "2024-07-03T04:53:05+00:00",
+            "published-time": "2024-07-03T04:53:18+00:00"
         },
         {
             "name": "sebastian/environment",

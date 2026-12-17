@@ -59,10 +59,10 @@ The mock is removed after each test. In unit tests, `Outbound::create()->withTra
 
 Most projects already talk to their APIs through a hand-written service. This guide moves a typical one to typo3-outbound. The example is a course API: one list, one detail endpoint, a bearer token, a cache.
 
-1. **Inventory the calls.** List every URL, method, parameter and response the service uses. `outbound:make:dto` turns a saved response into DTO scaffolds; `outbound:generate` does the whole API if there is an OpenAPI document.
+1. **Inventory the calls.** List every URL, method, parameter and response the service uses. `outbound:make:dto` turns a saved response into DTO scaffolds; `outbound:spec:generate` does the whole API if there is an OpenAPI document.
 1. **Move configuration.** Base URI into a site setting (`courses.baseUri`), the token into an environment variable referenced by a site setting (`courses.token: 'env:COURSES_TOKEN'`). Remove both from extension configuration.
 1. **Declare connection, resources and DTOs.** Place them below the folder your `Services.yaml` resource covers, not in an `exclude` path, see [Register API interfaces](#register-api-interfaces).
-1. **Decide the behaviour per endpoint.** Cache lifetime and tags, `staleOnError`, `#[OnStatus]` for expected statuses, `#[InvalidatesCache]` on writes. Run `outbound:debug` to see the effective configuration and `outbound:lint` for likely mistakes.
+1. **Decide the behaviour per endpoint.** Cache lifetime and tags, `staleOnError`, `#[OnStatus]` for expected statuses, `#[InvalidateCache]` on writes. Run `outbound:debug` to see the effective configuration and `outbound:lint` for likely mistakes.
 1. **Replace the service.** Inject the resource interface where the service was used. Keep the old service as a thin adapter for a while if many places use it.
 1. **Make failures visible.** Catch `ApiException` (or a specific subclass) where a fallback makes sense; do not swallow errors into empty arrays.
 1. **Test by endpoint.** See [Test with mocks](#test-with-mocks).
@@ -138,11 +138,11 @@ interface CoursesApi extends CourseApi
 {
     /** @return list<CourseDto> */
     #[Get(unwrap: 'data')]
-    #[Cache(lifetime: 3600, tags: ['courses', 'courses_{category}'], staleOnError: 86400)]
+    #[Cache(ttl: 3600, tags: ['courses', 'courses_{category}'], staleOnError: 86400)]
     public function list(#[Query] string $category): array;
 
     #[Get('/{id}', unwrap: 'data')]
-    #[Cache(lifetime: 3600, tags: ['course_{id}'])]
+    #[Cache(ttl: 3600, tags: ['course_{id}'])]
     #[OnStatus(404, returns: null)]
     public function find(int $id): ?CourseDto;
 }

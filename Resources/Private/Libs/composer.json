@@ -3,7 +3,7 @@
     "description": "Vendor libraries bundled into the extension for classic mode, maintained by hand, see AGENTS.md.",
     "require": {
         "cuyz/valinor": "^2.8.1",
-        "konradmichalik/php-outbound": "^0.6.1"
+        "konradmichalik/php-outbound": "^0.7"
     },
     "provide": {
         "psr/container": "*",
@@ -21,7 +21,6 @@
         "symfony/polyfill-intl-normalizer": "*",
         "symfony/polyfill-mbstring": "*",
         "symfony/polyfill-php83": "*",
-        "symfony/rate-limiter": "*",
         "symfony/service-contracts": "*",
         "symfony/string": "*",
         "symfony/var-exporter": "*",

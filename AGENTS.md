@@ -15,7 +15,7 @@ TYPO3 extension `typo3_outbound` (`konradmichalik/typo3-outbound`): the TYPO3 in
 
 - `Classes/`: adapters to TYPO3, each implementing an interface of the core, grouped like the core's directories:
   - `Cache/`: `CacheResponseCache`, `CacheManagerInvalidator`, `LockFactoryCacheLock`, `PageCacheTagReporter`
-  - `Resilience/`: `CacheStateStore`, `RateLimiterStorage`
+  - `Resilience/`: `CacheStateStore` (state of the circuit breaker and the local rate limit)
   - `Context/`: `RequestContext` (call context and scope runner), `Typo3ExecutionContext`
   - `Proxy/`: `PhpCacheProxyStore`
   - `Mapping/`: `ValinorCacheFactory`
@@ -26,7 +26,7 @@ TYPO3 extension `typo3_outbound` (`konradmichalik/typo3-outbound`): the TYPO3 in
   - `AdminPanel/OutboundCalls`: Admin Panel submodule below Debug that lists them; registered in `Services.php` only when `typo3/cms-adminpanel` (suggested) is installed
 - `Configuration/Services.php`: registers the core services (its location comes from the autoloader, because it differs between Composer and the vendor bundle of classic mode) and the compiler pass; loaded before `Services.yaml`, whose explicit definitions override
 - `Configuration/Services.yaml`: wiring of the TYPO3 adapters, caches and console commands
-- `Tests/Functional/Fixtures/Extensions/outbound_petstore/`: self-contained fixture extension: Petstore interfaces (`KonradMichalik\OutboundPetstore\Api`), DTOs, responses, mock transport and an Extbase plugin as TYPO3 frontend; installed as sitepackage by DDEV. `Api`, `Dto`, `Transport` and `Resources/Private/Responses` are a derived copy of `tests/src/Fixtures/Petstore` in the core, because `Tests/` is not part of the Composer dist
+- `Tests/Functional/Fixtures/Extensions/outbound_petstore/`: self-contained fixture extension: Petstore interfaces (`KonradMichalik\OutboundPetstore\Api`), DTOs, responses, mock transport and an Extbase plugin as TYPO3 frontend; installed as sitepackage by DDEV. `Api`, `Dto`, `Transport` and `Resources/Private/Responses` are a derived copy of `tests/src/Fixtures/Petstore` in the core, because `Tests/` is not part of the Composer dist. `Api/RateLimitedApi` and the plugin action `limited` are additions of this extension, they show the rate limit shared between requests
 - `Tests/Acceptance/Fixtures/`: DDEV install fixtures (site config with the Petstore site set)
 - `docs/`: TYPO3-specific documentation on the repo-docs chapter catalog, indexed in `docs/README.md`. Attributes and runtime behaviour are documented in the core package; link there instead of repeating them. Update the matching page in the same commit as the change
 
