@@ -38,7 +38,7 @@ The goal is to replace the hand-written service wrapper per API: you declare wha
 ### Requirements
 
 - TYPO3 13.4 LTS or 14.x
-- PHP 8.2, 8.3, 8.4, or 8.5
+- PHP 8.2, 8.3, 8.4, 8.5, or 8.6
 - Optional: `sebastian/diff` for `outbound:spec:generate --diff`, typically as a dev dependency of the project (`composer require --dev sebastian/diff`). YAML OpenAPI documents need nothing extra, TYPO3 brings `symfony/yaml`
 
 ### Composer

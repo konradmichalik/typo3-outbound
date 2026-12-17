@@ -8,7 +8,7 @@ TYPO3 extension `typo3_outbound` (`konradmichalik/typo3-outbound`): the TYPO3 in
 
 - Extension key: `typo3_outbound`
 - Namespace: `KonradMichalik\Typo3Outbound\`
-- Supported PHP and TYPO3 versions: `require` in `composer.json`. PHP 8.6 is not released for this extension yet, the CI matrix stops at 8.5
+- Supported PHP and TYPO3 versions: `require` in `composer.json`, the CI matrix in `.github/workflows/tests.yml` runs all of them
 - Core dependency: `konradmichalik/php-outbound` with a caret on `0.x`, so every core minor is an explicit opt-in. A change that touches both packages needs a core release first
 
 ## Structure
