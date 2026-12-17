@@ -2,6 +2,20 @@
 
 What changes between versions and how to update your code.
 
+## Upgrading to php-outbound 0.7
+
+The extension requires `konradmichalik/php-outbound` `^0.7`, which renames attributes, options and commands. The upgrade chapter of the core lists every renamed name: [Upgrading from 0.6 to 0.7](https://github.com/konradmichalik/php-outbound/blob/0.7.0/docs/migration.md#upgrading-from-06-to-07). Search your code for the names in its "Before" columns, then run `outbound:lint` and flush all caches.
+
+What changes in the extension itself:
+
+| Before | After |
+| --- | --- |
+| `outbound:generate --from=<spec> --name=<name>` | `outbound:spec:generate <name> --spec=<spec>` |
+| `outbound:make:dto --from=<json>`, `--camel` | `outbound:make:dto --sample=<json>`, `--key-case=camel` |
+| `symfony/rate-limiter` required, rate limit kept by the extension | not required, the local rate limit lives in the `outbound_state` cache |
+
+The rate limit counters of the old version are not read anymore, so the first window after the update starts empty.
+
 ## Upgrading from 0.1 to 0.2
 
 The framework-agnostic parts moved into the package [`konradmichalik/php-outbound`](https://github.com/konradmichalik/php-outbound), which this extension now requires. Composer installs it with the extension, and the TER artefact bundles it. The classes of 0.1 are not aliased.

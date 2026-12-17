@@ -44,7 +44,6 @@ final readonly class LockFactoryCacheLock implements CacheLock
         $mode = LockingStrategyInterface::LOCK_CAPABILITY_EXCLUSIVE | LockingStrategyInterface::LOCK_CAPABILITY_NOBLOCK;
         $locker = $this->locks->createLocker('outbound_'.hash('xxh128', $key), $mode);
         $deadline = $this->clock->now() + $timeout;
-        $waited = false;
         while (true) {
             try {
                 if ($locker->acquire($mode)) {
@@ -52,14 +51,13 @@ final readonly class LockFactoryCacheLock implements CacheLock
                         $locker->release();
                         // The file lock keeps its file after release. One per distinct request would pile up in var/lock.
                         $locker->destroy();
-                    }, $waited);
+                    });
                 }
             } catch (LockAcquireWouldBlockException) {
             }
             if ($this->clock->now() >= $deadline) {
                 return null;
             }
-            $waited = true;
             $this->clock->sleep(self::POLL_INTERVAL);
         }
     }
