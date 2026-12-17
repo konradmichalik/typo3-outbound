@@ -19,7 +19,7 @@ TYPO3 extension `typo3_outbound` (`konradmichalik/typo3-outbound`): the TYPO3 in
   - `Context/`: `RequestContext` (call context and scope runner), `Typo3ExecutionContext`
   - `Proxy/`: `PhpCacheProxyStore`
   - `Mapping/`: `ValinorCacheFactory`
-  - `Transport/`: `SymfonyTransportFactory` (proxy from `TYPO3_CONF_VARS['HTTP']['proxy']`)
+  - `Transport/`: `SymfonyTransportFactory` (proxy, `verify` as CA bundle, `cert`, `ssl_key` and the User-Agent from `TYPO3_CONF_VARS['HTTP']`; `verify: false` is only reported, because the core sets `verify_peer` per call)
   - `Configuration/`: `Configuration` (cache registration), `SettingsFactory` (extension configuration)
   - `Middleware/RequestContextMiddleware`: hands the current request to `RequestContext`
   - `Observer/CallCollector`: the `CallObserver` when `typo3/cms-adminpanel` is installed (aliased in `Services.php`), keeps the calls of a web request in the Development context
@@ -32,7 +32,7 @@ TYPO3 extension `typo3_outbound` (`konradmichalik/typo3-outbound`): the TYPO3 in
 
 Gotchas:
 
-- The core is bundled into the TER artefact by `typo3-vendor-bundler` (`autoload.enabled: true`). `Resources/Private/Libs/composer.json` is maintained by hand until [typo3-vendor-bundler#130](https://github.com/eliashaeussler/typo3-vendor-bundler/pull/130) is released, then delete it. `symfony/http-foundation` is `7.99.0` there instead of `*`, because `*` matches the `<6.4` conflict of `symfony/http-client`. After changing requirements, sync its `require` with the root `composer.json` (and its `provide` when the supported TYPO3 versions change), run `composer bundle -v`, then remove `Resources/Private/Libs/vendor` and restore the `composer.json` the command rewrote
+- The core is bundled into the TER artefact by `typo3-vendor-bundler` (`autoload.enabled: true`). `Resources/Private/Libs/composer.json` is maintained by hand until [typo3-vendor-bundler#130](https://github.com/eliashaeussler/typo3-vendor-bundler/pull/130) is released, then delete it. `symfony/http-foundation` is `7.99.0` there instead of `*`, because `*` matches the `<6.4` conflict of `symfony/http-client`. The `platform.php` pin of `8.2` there keeps the bundle on Symfony 7.4, because the bundler runs on the local PHP and would otherwise resolve Symfony 8 and newer `sebastian/diff`, which do not run on PHP 8.2 and 8.3. After changing requirements, sync its `require` with the root `composer.json` (and its `provide` when the supported TYPO3 versions change), run `composer bundle -v`, then remove `Resources/Private/Libs/vendor` and restore the `composer.json` the command rewrote
 - `Services.php` loads before `Services.yaml`; definitions in `Services.yaml` for a core class replace the ones from the resource scan
 
 ## Development commands
@@ -64,6 +64,8 @@ Build/verify.sh                # all checks needing DDEV, a database or network,
 - `declare(strict_types=1)` everywhere, `final readonly` where sensible
 
 CI runs the reusable `tests-typo3` workflow on the PHP and TYPO3 versions in `.github/workflows/tests.yml`, with highest and lowest dependencies, plus CGL (PHPStan against the locked TYPO3 14.3 and, with `Tests/CGL/phpstan.typo3-13.neon`, against 13.4), a security workflow and OpenSSF Scorecard.
+
+Translation files and keys are checked by `ddev composer lint:translations` (`move-elevator/typo3-translation-validator`, validation errors, orphans and missing references fail the run). The validator is not in `composer.json`: `.github/workflows/translations.yml` calls the reusable translations workflow, which installs it in CI. Locally add it first with `ddev composer config allow-plugins.move-elevator/composer-translation-validator true` and `ddev composer require --dev move-elevator/typo3-translation-validator`, and restore `composer.json` and `composer.lock` afterwards.
 
 ## Code style and static analysis
 

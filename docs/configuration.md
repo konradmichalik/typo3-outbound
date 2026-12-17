@@ -89,9 +89,33 @@ $GLOBALS['TYPO3_CONF_VARS']['EXTENSIONS']['typo3_outbound']['maxResponseBytes'] 
 
 ## Proxy
 
-Outbound calls use the proxy from `$GLOBALS['TYPO3_CONF_VARS']['HTTP']['proxy']`, like TYPO3's own requests. A string applies to every call. Of the array form, `https` is used if set, otherwise `http`, for all schemes, since Symfony HttpClient takes a single proxy; the `no` list becomes the hosts that bypass it. Without the setting, the `http_proxy`, `https_proxy` and `no_proxy` environment variables apply as before. Other `HTTP` options such as timeouts or `verify` are not taken over; those belong to the connection attributes.
+Outbound calls use the proxy from `$GLOBALS['TYPO3_CONF_VARS']['HTTP']['proxy']`, like TYPO3's own requests. A string applies to every call. Of the array form, `https` is used if set, otherwise `http`, for all schemes, since Symfony HttpClient takes a single proxy; the `no` list becomes the hosts that bypass it. Without the setting, the `http_proxy`, `https_proxy` and `no_proxy` environment variables apply as before.
 
 A proxy configured here is trusted by the private network block, so it may have a private address, as an internal proxy usually does. Every other private address stays blocked, hosts from `no` included. Behind a proxy there is no protection against DNS rebinding, because the proxy resolves the name; deny private destinations at the proxy. A proxy set only through the `HTTPS_PROXY` environment variable is not trusted, so a private one fails every call, and `outbound:lint` warns about that variable only, not about the TYPO3 setting.
+
+## TLS options and User-Agent
+
+Besides the proxy, Outbound takes these `$GLOBALS['TYPO3_CONF_VARS']['HTTP']` options over from TYPO3's own requests:
+
+| Option | Taken over as | Note |
+| --- | --- | --- |
+| `proxy` | `proxy`, `no_proxy` | See above |
+| `verify` as path | `cafile`, or `capath` for a directory | CA bundle for TLS-inspecting proxies or an internal CA. Boolean strings such as `'1'` or `'0'` count as booleans, like in TYPO3 |
+| `verify` as `true` | none | Verification is on anyway |
+| `cert` as path or `[path, password]` | `local_cert`, `passphrase` | Client certificate |
+| `ssl_key` as path or `[path, password]` | `local_pk`, `passphrase` | Private key of the client certificate. Symfony has one passphrase, so the password of `ssl_key` wins over the one of `cert` |
+| `headers.User-Agent` | `User-Agent` header | Other headers are not taken over |
+
+Not taken over:
+
+| Option | Reason |
+| --- | --- |
+| `verify: false` | Outbound sets `verify_peer` and `verify_host` per call from the connection, so a client default cannot switch verification off. Use `verifyTls: false` on a `#[Connection]`, which only takes effect in the Development context. Outside Development a warning is logged by `SymfonyTransportFactory`, without any value; in Development the setting is ignored silently |
+| `timeout`, `connect_timeout` | TYPO3 defaults to no timeout; Outbound keeps its own limits (`#[Timeout]`) |
+| `allow_redirects` | Outbound never follows redirects (`max_redirects` is `0` on every call), so a redirect target cannot bypass the private network block |
+| `handler` | Guzzle middleware has no counterpart in Symfony HttpClient |
+
+Passwords and paths are handed to the client only; they are not logged and not part of exception messages.
 
 ## Caches
 
@@ -102,5 +126,7 @@ A proxy configured here is trusted by the private network block, so it may have 
 | `outbound_proxies` | generated proxy code | system |
 
 `outbound` and `outbound_state` default to the database backend, `outbound_proxies` to the file backend. Reconfigure any of them in `config/system/additional.php`.
+
+Fetched OAuth and login tokens in `outbound_state` are stored in plain text in the configured backend. With the default database backend they sit in `cache_outbound_state` and end up in database dumps and backups. Exclude that table from dumps that leave the server, or point `outbound_state` to another backend such as Redis. `Configuration::registerCaches()` only fills in a cache that is not configured yet, so a configuration in `config/system/additional.php` stays as it is.
 
 Use a shared backend such as Redis for `outbound_state` on multi-server setups. The miss lock uses TYPO3's locking API; its file and semaphore strategies only coordinate processes on one server.
