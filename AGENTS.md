@@ -19,7 +19,7 @@ TYPO3 extension `typo3_outbound` (`konradmichalik/typo3-outbound`): the TYPO3 in
   - `Context/`: `RequestContext` (call context and scope runner), `Typo3ExecutionContext`
   - `Proxy/`: `PhpCacheProxyStore`
   - `Mapping/`: `ValinorCacheFactory`
-  - `Transport/`: `SymfonyTransportFactory` (proxy from `TYPO3_CONF_VARS['HTTP']['proxy']`)
+  - `Transport/`: `SymfonyTransportFactory` (proxy, `verify` as CA bundle, `cert`, `ssl_key` and the User-Agent from `TYPO3_CONF_VARS['HTTP']`; `verify: false` is only reported, because the core sets `verify_peer` per call)
   - `Configuration/`: `Configuration` (cache registration), `SettingsFactory` (extension configuration)
   - `Middleware/RequestContextMiddleware`: hands the current request to `RequestContext`
   - `Observer/CallCollector`: the `CallObserver` when `typo3/cms-adminpanel` is installed (aliased in `Services.php`), keeps the calls of a web request in the Development context
