@@ -103,4 +103,6 @@ A proxy configured here is trusted by the private network block, so it may have 
 
 `outbound` and `outbound_state` default to the database backend, `outbound_proxies` to the file backend. Reconfigure any of them in `config/system/additional.php`.
 
+Fetched OAuth and login tokens in `outbound_state` are stored in plain text in the configured backend. With the default database backend they sit in `cache_outbound_state` and end up in database dumps and backups. Exclude that table from dumps that leave the server, or point `outbound_state` to another backend such as Redis. `Configuration::registerCaches()` only fills in a cache that is not configured yet, so a configuration in `config/system/additional.php` stays as it is.
+
 Use a shared backend such as Redis for `outbound_state` on multi-server setups. The miss lock uses TYPO3's locking API; its file and semaphore strategies only coordinate processes on one server.
