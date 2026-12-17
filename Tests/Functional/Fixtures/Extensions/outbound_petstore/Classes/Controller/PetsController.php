@@ -15,7 +15,7 @@ namespace KonradMichalik\OutboundPetstore\Controller;
 
 use Closure;
 use KonradMichalik\Outbound\Exception\ApiException;
-use KonradMichalik\OutboundPetstore\Api\{PetApi, StoreApi};
+use KonradMichalik\OutboundPetstore\Api\{PetApi, RateLimitedApi, StoreApi};
 use KonradMichalik\OutboundPetstore\Dto\{CategoryDto, PetDto, PetStatus};
 use Psr\Http\Message\ResponseInterface;
 use ReflectionClass;
@@ -34,6 +34,7 @@ final class PetsController extends ActionController
     public function __construct(
         private readonly PetApi $pets,
         private readonly StoreApi $store,
+        private readonly RateLimitedApi $limited,
     ) {}
 
     public function listAction(string $status = 'available'): ResponseInterface
@@ -73,6 +74,11 @@ final class PetsController extends ActionController
     public function inventoryAction(): ResponseInterface
     {
         return $this->render('inventory', fn (): array => ['inventory' => $this->store->inventory()]);
+    }
+
+    public function limitedAction(): ResponseInterface
+    {
+        return $this->render('inventory', fn (): array => ['inventory' => $this->limited->inventory()]);
     }
 
     /**

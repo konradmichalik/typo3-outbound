@@ -64,11 +64,6 @@ services:
   KonradMichalik\Typo3Outbound\Resilience\CacheStateStore:
     arguments: ['@cache.outbound_state']
   KonradMichalik\Outbound\Resilience\StateStore: '@KonradMichalik\Typo3Outbound\Resilience\CacheStateStore'
-  KonradMichalik\Typo3Outbound\Resilience\RateLimiterStorage:
-    arguments: ['@cache.outbound_state']
-  KonradMichalik\Outbound\Resilience\RateLimitGuard:
-    arguments:
-      $storage: '@KonradMichalik\Typo3Outbound\Resilience\RateLimiterStorage'
   KonradMichalik\Typo3Outbound\Proxy\PhpCacheProxyStore:
     arguments: ['@cache.outbound_proxies']
   KonradMichalik\Outbound\Proxy\ProxyStore: '@KonradMichalik\Typo3Outbound\Proxy\PhpCacheProxyStore'

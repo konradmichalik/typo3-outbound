@@ -28,12 +28,11 @@
 	"require": {
 		"php": "~8.2.0 || ~8.3.0 || ~8.4.0 || ~8.5.0",
 		"cuyz/valinor": "^2.7",
-		"konradmichalik/php-outbound": "^0.5",
+		"konradmichalik/php-outbound": "^0.7",
 		"psr/http-message": "^1.0 || ^2.0",
 		"psr/http-server-handler": "^1.0.2",
 		"psr/http-server-middleware": "^1.0.2",
 		"symfony/dependency-injection": "^7.4",
-		"symfony/rate-limiter": "^7.4.23",
 		"typo3/cms-core": "^13.4 || ^14.0"
 	},
 	"require-dev": {

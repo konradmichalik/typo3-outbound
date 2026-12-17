@@ -19,7 +19,7 @@ defined('TYPO3') || exit;
 ExtensionUtility::configurePlugin(
     'OutboundPetstore',
     'Pets',
-    [PetsController::class => 'list, show, new, create, inventory'],
-    [PetsController::class => 'new, create'],
+    [PetsController::class => 'list, show, new, create, inventory, limited'],
+    [PetsController::class => 'new, create, limited'],
     ExtensionUtility::PLUGIN_TYPE_CONTENT_ELEMENT,
 );
