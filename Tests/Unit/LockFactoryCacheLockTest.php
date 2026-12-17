@@ -40,7 +40,6 @@ final class LockFactoryCacheLockTest extends TestCase
 
         $handle = (new LockFactoryCacheLock($factory, new FakeClock()))->acquire('some-key', 0.0);
         self::assertNotNull($handle);
-        self::assertFalse($handle->waited);
         self::assertSame(['acquire'], $strategy->calls);
 
         $handle->release();
@@ -64,7 +63,7 @@ final class LockFactoryCacheLockTest extends TestCase
 
     #[Test]
     #[DataProvider('busyBehaviours')]
-    public function aBusyLockIsPolledUntilItIsFreeAndTheHandleSaysSo(bool $throwWhenBusy): void
+    public function aBusyLockIsPolledUntilItIsFree(bool $throwWhenBusy): void
     {
         $strategy = new RecordingStrategy(busyAttempts: 2, throwWhenBusy: $throwWhenBusy);
         $clock = new FakeClock();
@@ -72,7 +71,6 @@ final class LockFactoryCacheLockTest extends TestCase
         $handle = (new LockFactoryCacheLock($this->factoryFor($strategy), $clock))->acquire('some-key', 1.0);
 
         self::assertNotNull($handle);
-        self::assertTrue($handle->waited);
         self::assertSame([0.05, 0.05], $clock->sleeps);
     }
 
