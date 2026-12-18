@@ -2,6 +2,12 @@
 
 What changes between versions and how to update your code.
 
+## Upgrading to php-outbound 0.8
+
+The extension requires `konradmichalik/php-outbound` `^0.8`. Two declarations that were accepted but could not take effect now fail the container build: a `#[Paginate]` parameter the chosen style never reads, and two `#[OnStatus]` for the same status on one endpoint. The upgrade chapter of the core lists both: [Upgrading from 0.7 to 0.8](https://github.com/konradmichalik/php-outbound/blob/0.8.0/docs/migration.md#upgrading-from-07-to-08). Run `outbound:lint` or flush all caches once after the update.
+
+Custom implementations of `ResponseCache::set()` and `CacheTagReporter::report()` should rename the `$lifetime` parameter to `$ttl`, because callers may pass it by name.
+
 ## Upgrading to php-outbound 0.7
 
 The extension requires `konradmichalik/php-outbound` `^0.7`, which renames attributes, options and commands. The upgrade chapter of the core lists every renamed name: [Upgrading from 0.6 to 0.7](https://github.com/konradmichalik/php-outbound/blob/0.7.0/docs/migration.md#upgrading-from-06-to-07). Search your code for the names in its "Before" columns, then run `outbound:lint` and flush all caches.

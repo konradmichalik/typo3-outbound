@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "db5d41d197653488d24dae5fd3dc3911",
+    "content-hash": "ed03baee7551055edfa49d0fb112dd51",
     "packages": [
         {
             "name": "bacon/bacon-qr-code",
@@ -1239,16 +1239,16 @@
         },
         {
             "name": "konradmichalik/php-outbound",
-            "version": "0.7.0",
+            "version": "0.8.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/konradmichalik/php-outbound.git",
-                "reference": "76342bdfb314b13fd8fe137ad7f9b422db296618"
+                "reference": "27077facc4c143279c7d099ebc9dee68a0dcc8cf"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/konradmichalik/php-outbound/zipball/76342bdfb314b13fd8fe137ad7f9b422db296618",
-                "reference": "76342bdfb314b13fd8fe137ad7f9b422db296618",
+                "url": "https://api.github.com/repos/konradmichalik/php-outbound/zipball/27077facc4c143279c7d099ebc9dee68a0dcc8cf",
+                "reference": "27077facc4c143279c7d099ebc9dee68a0dcc8cf",
                 "shasum": ""
             },
             "require": {
@@ -1336,8 +1336,8 @@
                 "issues": "https://github.com/konradmichalik/php-outbound/issues",
                 "source": "https://github.com/konradmichalik/php-outbound"
             },
-            "time": "2026-12-17T13:07:02+00:00",
-            "published-time": "2026-12-17T13:08:43+00:00"
+            "time": "2026-12-18T00:42:20+00:00",
+            "published-time": "2026-12-18T07:27:23+00:00"
         },
         {
             "name": "lolli42/finediff",

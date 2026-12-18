@@ -41,9 +41,9 @@ final readonly class CacheResponseCache implements ResponseCache
         return is_array($data) ? CacheEntry::fromArray($data) : null;
     }
 
-    public function set(string $key, CacheEntry $entry, int $lifetime, array $tags): void
+    public function set(string $key, CacheEntry $entry, int $ttl, array $tags): void
     {
-        $this->cache->set($key, $entry->toArray(), $tags, $lifetime);
+        $this->cache->set($key, $entry->toArray(), $tags, $ttl);
     }
 
     public function flushTags(array $tags): void
