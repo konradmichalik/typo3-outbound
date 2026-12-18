@@ -38,7 +38,7 @@ final readonly class PageCacheTagReporter implements CacheTagReporter
         private RequestContext $context,
     ) {}
 
-    public function report(array $tags, int $lifetime): void
+    public function report(array $tags, int $ttl): void
     {
         // In TYPO3 14.3 the core attaches the collector before typo3/cms-frontend/site, so the
         // request seen by RequestContextMiddleware carries it. The global request is a fallback
@@ -49,6 +49,6 @@ final readonly class PageCacheTagReporter implements CacheTagReporter
         if (!$collector instanceof CacheDataCollectorInterface) {
             return;
         }
-        $collector->addCacheTags(...array_map(static fn (string $tag): CacheTag => new CacheTag($tag, $lifetime), $tags));
+        $collector->addCacheTags(...array_map(static fn (string $tag): CacheTag => new CacheTag($tag, $ttl), $tags));
     }
 }

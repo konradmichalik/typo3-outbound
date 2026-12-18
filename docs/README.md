@@ -7,5 +7,5 @@ Running php-outbound in TYPO3. Declaring APIs and their behaviour is not specifi
 | [Usage](usage.md) | Registering API interfaces, calling them outside a request, inspecting calls in the Admin Panel, testing with mocks, replacing a service wrapper |
 | [Configuration](configuration.md) | Extension configuration, proxy and caches |
 | [Reference](reference.md) | The console commands |
-| [Migration](migration.md) | Upgrading to php-outbound 0.7 and from 0.1 to 0.2 |
+| [Migration](migration.md) | Upgrading to php-outbound 0.8 and from 0.1 to 0.2 |
 | [Background](background.md) | Performance in TYPO3 |
