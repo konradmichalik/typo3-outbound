@@ -2,6 +2,12 @@
 
 What changes between versions and how to update your code.
 
+## Upgrading to php-outbound 0.9
+
+The extension requires `konradmichalik/php-outbound` `^0.9`. Every `Secret` needs a prefix, and the environment variable its site setting names must start with it: `new Secret('courses.token', prefix: 'COURSES_')` accepts `courses.token: 'env:COURSES_TOKEN'` and rejects `env:DATABASE_URL`. A `Secret` is no longer read from `$_SERVER`, so a variable has to be a real environment variable or be in `$_ENV`. The upgrade chapter of the core lists the details: [Upgrading from 0.8 to 0.9](https://github.com/konradmichalik/php-outbound/blob/0.9.0/docs/migration.md#upgrading-from-08-to-09).
+
+Add `prefix:` to every `Secret` in your API interfaces, or regenerate clients written by `outbound:spec:generate`, which derives the prefix from the connection name. Rename variables that do not start with the prefix, then flush all caches. The prefix separates APIs, not sites: a site setting can still name the variable another site uses for the same API.
+
 ## Upgrading to php-outbound 0.8
 
 The extension requires `konradmichalik/php-outbound` `^0.8`. Two declarations that were accepted but could not take effect now fail the container build: a `#[Paginate]` parameter the chosen style never reads, and two `#[OnStatus]` for the same status on one endpoint. The upgrade chapter of the core lists both: [Upgrading from 0.7 to 0.8](https://github.com/konradmichalik/php-outbound/blob/0.8.0/docs/migration.md#upgrading-from-07-to-08). Run `outbound:lint` or flush all caches once after the update.
