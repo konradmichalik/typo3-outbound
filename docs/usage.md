@@ -60,7 +60,7 @@ The mock is removed after each test. In unit tests, `Outbound::create()->withTra
 Most projects already talk to their APIs through a hand-written service. This guide moves a typical one to typo3-outbound. The example is a course API: one list, one detail endpoint, a bearer token, a cache.
 
 1. **Inventory the calls.** List every URL, method, parameter and response the service uses. `outbound:make:dto` turns a saved response into DTO scaffolds; `outbound:spec:generate` does the whole API if there is an OpenAPI document.
-1. **Move configuration.** Base URI into a site setting (`courses.baseUri`), the token into an environment variable referenced by a site setting (`courses.token: 'env:COURSES_TOKEN'`). Remove both from extension configuration.
+1. **Move configuration.** Base URI into a site setting (`courses.baseUri`), the token into an environment variable referenced by a site setting (`courses.token: 'env:COURSES_TOKEN'`). The variable has to start with the prefix of the `Secret`, here `COURSES_`. Remove both from extension configuration.
 1. **Declare connection, resources and DTOs.** Place them below the folder your `Services.yaml` resource covers, not in an `exclude` path, see [Register API interfaces](#register-api-interfaces).
 1. **Decide the behaviour per endpoint.** Cache lifetime and tags, `staleOnError`, `#[OnStatus]` for expected statuses, `#[InvalidateCache]` on writes. Run `outbound:debug` to see the effective configuration and `outbound:lint` for likely mistakes.
 1. **Replace the service.** Inject the resource interface where the service was used. Keep the old service as a thin adapter for a while if many places use it.
@@ -129,7 +129,7 @@ The connection and the resource:
 
 ```php
 #[Connection(baseUri: new Setting('courses.baseUri'), allowedHosts: ['api.courses.example'])]
-#[Auth\Bearer(token: new Secret('courses.token'))]
+#[Auth\Bearer(token: new Secret('courses.token', prefix: 'COURSES_'))]
 #[Retry(maxRetries: 2)]
 interface CourseApi {}
 
