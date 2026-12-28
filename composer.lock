@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "d615e5492e4f0d005d6c00550540a04a",
+    "content-hash": "2be244e3349927df9f0d2bbb5ee364af",
     "packages": [
         {
             "name": "bacon/bacon-qr-code",
@@ -1239,16 +1239,16 @@
         },
         {
             "name": "konradmichalik/php-outbound",
-            "version": "0.8.0",
+            "version": "0.9.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/konradmichalik/php-outbound.git",
-                "reference": "27077facc4c143279c7d099ebc9dee68a0dcc8cf"
+                "reference": "7255be72b8e326d5bf1ead6c0d1b40478e5aef78"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/konradmichalik/php-outbound/zipball/27077facc4c143279c7d099ebc9dee68a0dcc8cf",
-                "reference": "27077facc4c143279c7d099ebc9dee68a0dcc8cf",
+                "url": "https://api.github.com/repos/konradmichalik/php-outbound/zipball/7255be72b8e326d5bf1ead6c0d1b40478e5aef78",
+                "reference": "7255be72b8e326d5bf1ead6c0d1b40478e5aef78",
                 "shasum": ""
             },
             "require": {
@@ -1292,7 +1292,6 @@
                 "tomasvotruba/type-coverage": "^2.5"
             },
             "suggest": {
-                "ext-posix": "Lets FileProxyStore verify that its proxy directory belongs to the current user.",
                 "phpunit/phpunit": "Required for OutboundTestTrait.",
                 "sebastian/diff": "Needed for outbound:generate --diff.",
                 "symfony/dependency-injection": "Required for OutboundCompilerPass and OutboundServices, which register interfaces in a Symfony container.",
@@ -1336,8 +1335,8 @@
                 "issues": "https://github.com/konradmichalik/php-outbound/issues",
                 "source": "https://github.com/konradmichalik/php-outbound"
             },
-            "time": "2026-12-18T00:42:20+00:00",
-            "published-time": "2026-12-18T07:27:23+00:00"
+            "time": "2026-12-28T10:20:42+00:00",
+            "published-time": "2026-12-28T11:59:21+00:00"
         },
         {
             "name": "lolli42/finediff",
