@@ -8,6 +8,8 @@ The extension requires `konradmichalik/php-outbound` `^0.9`. Every `Secret` need
 
 Add `prefix:` to every `Secret` in your API interfaces, or regenerate clients written by `outbound:spec:generate`, which derives the prefix from the connection name. Rename variables that do not start with the prefix, then flush all caches. The prefix separates APIs, not sites: a site setting can still name the variable another site uses for the same API.
 
+An exception thrown in the constructor of a response DTO now reaches the caller as `ApiMappingFailed` with code `1794700369`, not as the original exception. Catch that instead of your own exception type around the API call.
+
 ## Upgrading to php-outbound 0.8
 
 The extension requires `konradmichalik/php-outbound` `^0.8`. Two declarations that were accepted but could not take effect now fail the container build: a `#[Paginate]` parameter the chosen style never reads, and two `#[OnStatus]` for the same status on one endpoint. The upgrade chapter of the core lists both: [Upgrading from 0.7 to 0.8](https://github.com/konradmichalik/php-outbound/blob/0.8.0/docs/migration.md#upgrading-from-07-to-08). Run `outbound:lint` or flush all caches once after the update.
